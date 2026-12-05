@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LAB ZERO — Official Proposal · CGIT Jagdalpur · 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "ogl": "https://cdn.jsdelivr.net/npm/ogl@1.0.11/+esm"
+  }
+}
+</script>
 <style>
   /* ══════════════════════════════════════════════════════════════
      LAB ZERO · BILLION-DOLLAR STARTUP DESIGN SYSTEM (DAY / NIGHT)
@@ -2132,7 +2141,7 @@
     </div>
       </div>
     <div class="cover-right">
-      <div id="model-viewer-root" class="model-viewer-wrap" aria-label="Interactive 3D Lab Model"></div>
+      <div id="model-viewer-root" class="model-viewer-wrap" aria-label="Interactive 3D Lab Model"><div id="model-loader" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);pointer-events:none;">Loading 3D Lab...</div></div>
       <div class="model-hint">Drag to rotate · Pinch/⌘+Scroll to zoom · Double-click to reset</div>
     </div>
   </div>
@@ -3173,7 +3182,7 @@
   })();
 </script>
 <script type="module">
-  import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'https://esm.sh/ogl';
+  import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'ogl';
 
   const container = document.getElementById('pattern-waves-root');
   if (container) {
@@ -3641,9 +3650,9 @@ void main() {
 </script>
 
 <script type="module">
-  import * as THREE from 'https://esm.sh/three@0.170.0';
-  import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
-  import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   const container = document.getElementById('model-viewer-root');
   if (container) {
@@ -3711,7 +3720,9 @@ void main() {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(container);
 
     const loader = new GLTFLoader();
+    const loaderBadge = document.getElementById('model-loader');
     loader.load('./assets/rick_and_morty_lab/scene.gltf', (gltf) => {
+      if (loaderBadge) loaderBadge.style.display = 'none';
       const obj = gltf.scene;
       const box = new THREE.Box3().setFromObject(obj);
       const extent = box.getSize(new THREE.Vector3());
@@ -3725,6 +3736,14 @@ void main() {
       fitGroup.add(obj);
       spinGroup.add(fitGroup);
       renderer.domElement.style.opacity = '1';
+    }, (xhr) => {
+      if (loaderBadge && xhr.total) {
+        const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+        loaderBadge.textContent = `Loading 3D Lab · ${pct}%`;
+      }
+    }, (err) => {
+      console.error('3D Model load error:', err);
+      if (loaderBadge) loaderBadge.textContent = '3D preview unavailable offline';
     });
 
     const el = renderer.domElement;

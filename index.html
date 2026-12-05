@@ -4,800 +4,523 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LAB ZERO — Official Proposal · CGIT Jagdalpur · 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #0d0d0d;
-    --bg: #fffdf7;
-    --yellow: #f5c800;
-    --orange: #ff6b2b;
-    --teal: #00a896;
-    --purple: #7b5ea7;
-    --red: #e63946;
-    --light: #f0ede4;
-    --mid: #c8c4b8;
-    --white: #ffffff;
+  /* ══════════════════════════════════════════════════════════════
+     LAB ZERO · BILLION-DOLLAR STARTUP DESIGN SYSTEM (DAY / NIGHT)
+     ══════════════════════════════════════════════════════════════ */
+  :root, [data-theme="dark"] {
+    --bg: #09090b;
+    --bg-alt: #0d0d11;
+    --surface: #111116;
+    --surface-elevated: #18181f;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text: #fafafa;
+    --text-muted: #a1a1aa;
+    --text-subtle: #71717a;
+    --accent: #6366f1;
+    --accent-soft: rgba(99, 102, 241, 0.14);
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a855f7;
+    --nav-bg: rgba(9, 9, 11, 0.78);
+    --grid-line: rgba(255, 255, 255, 0.035);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --shadow-hover: 0 16px 40px -12px rgba(99, 102, 241, 0.22);
+    --pill-bg: rgba(17, 17, 22, 0.9);
+  }
+
+  [data-theme="light"] {
+    --bg: #fafafa;
+    --bg-alt: #f4f4f5;
+    --surface: #ffffff;
+    --surface-elevated: #f8fafc;
+    --border: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --text: #09090b;
+    --text-muted: #52525b;
+    --text-subtle: #71717a;
+    --accent: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, 0.09);
+    --cyan: #0891b2;
+    --emerald: #059669;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --violet: #7c3aed;
+    --nav-bg: rgba(250, 250, 250, 0.84);
+    --grid-line: rgba(9, 9, 11, 0.04);
+    --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -8px rgba(9, 9, 11, 0.06);
+    --shadow-hover: 0 16px 36px -10px rgba(79, 70, 229, 0.14);
+    --pill-bg: rgba(255, 255, 255, 0.92);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg);
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1.6;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* ── COVER ── */
+  /* ── NAVBAR ── */
+  .saas-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .saas-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .saas-nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+
+  .saas-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .saas-nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .saas-nav-links a:hover { color: var(--text); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-elevated);
+    transform: translateY(-1px);
+  }
+
+  .saas-nav-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .saas-nav-cta:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.5);
+  }
+
+  /* ── HERO / COVER ── */
   .cover {
-    min-height: 100vh;
-    background: var(--ink);
+    min-height: calc(100vh - 57px);
+    background:
+      radial-gradient(ellipse 75% 50% at 50% -5%, rgba(99, 102, 241, 0.22), transparent 68%),
+      radial-gradient(ellipse 45% 40% at 88% 82%, rgba(34, 211, 238, 0.12), transparent 65%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      var(--bg);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    padding: 48px;
+    padding: 40px 64px 48px;
     position: relative;
     overflow: hidden;
+    border-bottom: 1px solid var(--border);
   }
 
   .cover::before {
     content: '';
     position: absolute;
-    top: -120px; right: -120px;
-    width: 500px; height: 500px;
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    right: -100px;
     border-radius: 50%;
-    background: var(--yellow);
-    opacity: 0.12;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%);
+    filter: blur(40px);
+    animation: floatOrb 9s ease-in-out infinite alternate;
+    pointer-events: none;
   }
 
   .cover::after {
     content: '';
     position: absolute;
-    bottom: -80px; left: -80px;
-    width: 320px; height: 320px;
+    width: 340px;
+    height: 340px;
+    bottom: -100px;
+    left: -80px;
     border-radius: 50%;
-    background: var(--orange);
-    opacity: 0.10;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 70%);
+    filter: blur(40px);
+    animation: floatOrb 11s ease-in-out infinite alternate-reverse;
+    pointer-events: none;
   }
 
   .cover-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    position: relative; z-index: 1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    animation: heroFadeUp 0.6s ease both;
   }
 
   .cover-tag {
-    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--mid);
-    border: 1px solid #333;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
     padding: 6px 14px;
     border-radius: 100px;
   }
 
   .cover-badge {
-    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--yellow);
+    color: var(--cyan);
   }
 
   .cover-hero {
-    position: relative; z-index: 1;
+    position: relative;
+    z-index: 1;
     align-self: center;
-    padding: 60px 0 40px;
+    padding: 48px 0 36px;
+    max-width: 900px;
   }
 
   .cover-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 20px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: heroFadeUp 0.65s 0.08s ease both;
   }
 
   .lab-zero-title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(72px, 12vw, 140px);
-    font-weight: 900;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(64px, 10vw, 128px);
+    font-weight: 800;
     line-height: 0.92;
-    color: var(--white);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.045em;
+    color: var(--text);
+    animation: heroFadeUp 0.7s 0.16s ease both;
   }
 
   .lab-zero-title span {
-    color: var(--yellow);
+    background: linear-gradient(120deg, var(--accent) 0%, var(--cyan) 50%, var(--accent) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 6s linear infinite;
   }
 
   .cover-tagline {
-    margin-top: 28px;
-    font-size: 16px;
-    font-weight: 300;
-    color: #a0a0a0;
-    max-width: 460px;
-    line-height: 1.7;
+    margin-top: 24px;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 400;
+    color: var(--text-muted);
+    max-width: 620px;
+    line-height: 1.6;
+    animation: heroFadeUp 0.75s 0.24s ease both;
   }
 
-  .cover-bottom {
-    position: relative; z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    padding-top: 40px;
-    border-top: 1px solid #222;
-  }
-
-  .cover-meta-label {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #555;
-    margin-bottom: 4px;
-  }
-
-  .cover-meta-value {
-    font-size: 13px;
-    font-weight: 500;
-    color: #ccc;
-  }
-
-  /* ── INDEX / TOC ── */
-  .toc-page {
-    min-height: 100vh;
-    background: var(--yellow);
-    padding: 64px 48px;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 48px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .toc-page::before {
-    content: 'INDEX';
-    position: absolute;
-    right: -20px; top: 40px;
-    font-family: 'Fraunces', serif;
-    font-size: 180px;
-    font-weight: 900;
-    color: rgba(0,0,0,0.06);
-    letter-spacing: -0.04em;
-    pointer-events: none;
-  }
-
-  .toc-header {
-    position: relative; z-index: 1;
-  }
-
-  .toc-header h2 {
-    font-family: 'Fraunces', serif;
-    font-size: 48px;
-    font-weight: 900;
-    color: var(--ink);
-    line-height: 1;
-  }
-
-  .toc-header p {
-    font-size: 13px;
-    color: #555;
-    margin-top: 8px;
-  }
-
-  .toc-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    position: relative; z-index: 1;
-    align-content: start;
-  }
-
-  .toc-item {
-    background: var(--ink);
-    color: var(--white);
-    padding: 20px 24px;
+  .hero-actions {
     display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    animation: heroFadeUp 0.8s 0.32s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-
-  .toc-item:hover { background: #222; }
-
-  .toc-num {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--yellow);
-    min-width: 40px;
-    line-height: 1;
-  }
-
-  .toc-text h4 {
-    font-size: 13px;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 14px;
     font-weight: 600;
-    color: var(--white);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
   }
 
-  .toc-text p {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px -6px rgba(99, 102, 241, 0.5);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .eng-spec-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 36px;
+    animation: heroFadeUp 0.85s 0.4s ease both;
+  }
+
+  .eng-spec-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .eng-spec-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .eng-spec-lbl {
     font-size: 11px;
-    color: #888;
+    color: var(--text-subtle);
     margin-top: 2px;
   }
 
-  /* ── SECTION PAGES ── */
-  .section-page {
-    min-height: 100vh;
-    padding: 64px 48px;
+  .cover-bottom {
     position: relative;
-    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    animation: heroFadeUp 0.85s 0.46s ease both;
   }
 
-  .section-page.bg-white { background: var(--white); }
-  .section-page.bg-cream { background: var(--bg); }
-  .section-page.bg-light { background: var(--light); }
-  .section-page.bg-ink { background: var(--ink); color: var(--white); }
-  .section-page.bg-teal { background: var(--teal); color: var(--white); }
-  .section-page.bg-orange { background: var(--orange); color: var(--white); }
-
-  .section-label {
+  .cover-meta-label {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
     text-transform: uppercase;
-    margin-bottom: 32px;
-    opacity: 0.5;
+    letter-spacing: 0.14em;
+    color: var(--text-subtle);
+  }
+
+  .cover-meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  /* ── SECTIONS & LAYOUT ── */
+  .toc-page, .section-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 84px 48px;
+    position: relative;
+    scroll-margin-top: 84px;
+  }
+
+  .bg-cream, .bg-white, .bg-light, .bg-ink {
+    background: transparent;
+  }
+
+  .page-break {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .toc-header h2, .section-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .toc-header p, .section-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    max-width: 660px;
   }
 
   .section-number {
-    font-family: 'Fraunces', serif;
-    font-size: 120px;
-    font-weight: 900;
-    line-height: 1;
-    opacity: 0.08;
     position: absolute;
-    top: 40px; right: 40px;
-    letter-spacing: -0.04em;
-  }
-
-  .section-heading {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(32px, 5vw, 54px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-  }
-
-  .section-sub {
-    font-size: 13px;
-    opacity: 0.6;
-    margin-bottom: 40px;
-    max-width: 520px;
-  }
-
-  /* ── IDEA SECTION ── */
-  .idea-quote {
-    background: var(--yellow);
-    color: var(--ink);
-    padding: 28px 32px;
-    margin: 32px 0;
-    position: relative;
-  }
-
-  .idea-quote::before {
-    content: '"';
-    font-family: 'Fraunces', serif;
-    font-size: 80px;
-    font-weight: 900;
-    line-height: 0.6;
-    color: rgba(0,0,0,0.15);
-    position: absolute;
-    top: 16px; left: 20px;
-  }
-
-  .idea-quote p {
-    font-family: 'Fraunces', serif;
-    font-size: 17px;
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.6;
-    padding-left: 16px;
-  }
-
-  .idea-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 32px;
-  }
-
-  .idea-card {
-    border: 2px solid var(--light);
-    padding: 24px;
-    border-radius: 4px;
-  }
-
-  .idea-card .dept {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    color: var(--orange);
-  }
-
-  .idea-card p {
-    font-size: 12px;
-    color: #555;
-    line-height: 1.6;
-  }
-
-  /* ── ZONES ── */
-  .zones-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .zone-card {
-    padding: 28px 20px;
-    min-height: 240px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .zone-card.z-a { background: var(--yellow); color: var(--ink); }
-  .zone-card.z-b { background: var(--orange); color: var(--white); }
-  .zone-card.z-c { background: var(--teal); color: var(--white); }
-  .zone-card.z-d { background: var(--purple); color: var(--white); }
-  .zone-card.z-e { background: var(--ink); color: var(--white); }
-
-  .zone-letter {
-    font-family: 'Fraunces', serif;
-    font-size: 52px;
-    font-weight: 900;
+    top: 64px;
+    right: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--text);
+    opacity: 0.04;
     line-height: 1;
-    opacity: 0.25;
-    margin-bottom: 8px;
+    pointer-events: none;
   }
 
-  .zone-title {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .zone-items {
-    list-style: none;
-    margin-top: auto;
-  }
-
-  .zone-items li {
-    font-size: 11px;
-    opacity: 0.85;
-    padding: 4px 0;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    line-height: 1.4;
-  }
-
-  .zone-card.z-a .zone-items li { border-color: rgba(0,0,0,0.12); }
-
-  /* ── MEMBERSHIP TIERS ── */
-  .tiers-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .tier-card {
-    background: var(--light);
-    padding: 28px 20px;
-    position: relative;
-  }
-
-  .tier-card:nth-child(1) { border-top: 4px solid var(--mid); }
-  .tier-card:nth-child(2) { border-top: 4px solid var(--teal); }
-  .tier-card:nth-child(3) { border-top: 4px solid var(--orange); }
-  .tier-card:nth-child(4) { border-top: 4px solid var(--yellow); }
-
-  .tier-num {
-    font-family: 'Fraunces', serif;
-    font-size: 42px;
-    font-weight: 900;
-    color: var(--ink);
-    opacity: 0.15;
-    line-height: 1;
-  }
-
-  .tier-name {
-    font-size: 14px;
-    font-weight: 700;
-    margin: 8px 0 4px;
-    color: var(--ink);
-  }
-
-  .tier-req {
-    font-size: 11px;
-    color: #777;
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
-
-  .tier-access {
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
-    color: var(--orange);
-  }
-
-  /* ── GOALS ── */
-  .goals-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-top: 40px;
-  }
-
-  .goal-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 20px;
-    background: var(--light);
-  }
-
-  .goal-num {
-    font-family: 'Fraunces', serif;
-    font-size: 32px;
-    font-weight: 900;
-    color: var(--yellow);
-    line-height: 1;
-    min-width: 36px;
-  }
-
-  .goal-content h4 {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .goal-content p {
-    font-size: 12px;
-    color: #666;
-    line-height: 1.6;
-  }
-
-  /* ── FUNDING ── */
-  .funding-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .funding-card {
-    background: var(--light);
-    padding: 24px 20px;
-    border-bottom: 3px solid transparent;
-    position: relative;
-  }
-
-  .funding-card.f1 { border-color: var(--orange); }
-  .funding-card.f2 { border-color: var(--teal); }
-  .funding-card.f3 { border-color: var(--purple); }
-  .funding-card.f4 { border-color: var(--yellow); }
-  .funding-card.f5 { border-color: var(--red); }
-  .funding-card.f6 { border-color: var(--ink); }
-
-  .funding-amount {
-    font-family: 'Fraunces', serif;
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--ink);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .funding-name {
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .funding-note {
-    font-size: 11px;
-    color: #666;
-    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
     margin-bottom: 10px;
   }
 
-  .funding-tag {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #999;
-    border: 1px solid #ddd;
-    padding: 3px 8px;
-    border-radius: 100px;
-    display: inline-block;
-  }
-
-  .funding-disclaimer {
-    background: #f0ede4;
-    border-left: 3px solid var(--orange);
-    padding: 16px 20px;
-    margin-top: 28px;
-    font-size: 11px;
-    color: #777;
-    line-height: 1.6;
-  }
-
-  /* ── GOVERNANCE ── */
-  .gov-grid {
+  /* ── TOC ── */
+  .toc-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 40px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
   }
 
-  .gov-item {
+  .toc-item {
     display: flex;
     gap: 14px;
     align-items: flex-start;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .gov-icon {
-    width: 36px; height: 36px;
-    background: var(--yellow);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    flex-shrink: 0;
+  .toc-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
   }
 
-  .gov-content h4 {
-    font-size: 12px;
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
     font-weight: 700;
-    margin-bottom: 4px;
+    color: var(--accent);
+    padding-top: 2px;
   }
 
-  .gov-content p {
-    font-size: 11px;
-    color: #666;
-    line-height: 1.5;
-  }
-
-  /* ── BENEFITS ── */
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .benefit-card {
-    background: var(--white);
-    padding: 22px 18px;
-    border-top: 3px solid var(--orange);
-  }
-
-  .benefit-icon {
-    font-size: 22px;
-    margin-bottom: 10px;
-    display: block;
-  }
-
-  .benefit-card h4 {
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    line-height: 1.3;
-  }
-
-  .benefit-card p {
-    font-size: 10px;
-    color: #777;
-    line-height: 1.5;
-  }
-
-  /* ── ROADMAP ── */
-  .roadmap-track {
-    margin-top: 40px;
-    position: relative;
-    padding-left: 48px;
-  }
-
-  .roadmap-track::before {
-    content: '';
-    position: absolute;
-    left: 16px; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--light);
-  }
-
-  .roadmap-item {
-    position: relative;
-    padding: 0 0 36px 0;
-  }
-
-  .roadmap-item::before {
-    content: '';
-    position: absolute;
-    left: -40px;
-    top: 4px;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--yellow);
-    border: 2px solid var(--ink);
-  }
-
-  .roadmap-phase {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 6px;
-  }
-
-  .roadmap-item h4 {
+  .toc-text h4 {
     font-size: 15px;
     font-weight: 700;
-    margin-bottom: 6px;
+    color: var(--text);
   }
 
-  .roadmap-item p {
-    font-size: 12px;
-    color: #666;
-    max-width: 560px;
-    line-height: 1.6;
-  }
-
-  /* ── OUTCOMES ── */
-  .outcomes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .outcome-card {
-    padding: 32px 24px;
-  }
-
-  .outcome-card:nth-child(1) { background: var(--yellow); }
-  .outcome-card:nth-child(2) { background: var(--orange); color: var(--white); }
-  .outcome-card:nth-child(3) { background: var(--teal); color: var(--white); }
-  .outcome-card:nth-child(4) { background: var(--ink); color: var(--white); }
-  .outcome-card:nth-child(5) { background: var(--purple); color: var(--white); }
-  .outcome-card:nth-child(6) { background: var(--light); }
-
-  .outcome-value {
-    font-family: 'Fraunces', serif;
-    font-size: 42px;
-    font-weight: 900;
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-
-  .outcome-label {
+  .toc-text p {
     font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
+    color: var(--text-muted);
+    margin-top: 4px;
   }
 
-  .outcome-note {
-    font-size: 11px;
-    opacity: 0.7;
-    line-height: 1.5;
-  }
-
-  /* ── CLOSING / REQUEST ── */
-  .request-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3px;
-    margin-top: 40px;
-  }
-
-  .request-card {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    padding: 28px 24px;
-  }
-
-  .request-num {
-    font-family: 'Fraunces', serif;
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--yellow);
-    opacity: 0.5;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
-
-  .request-card h4 {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 8px;
-  }
-
-  .request-card p {
-    font-size: 12px;
-    color: #aaa;
-    line-height: 1.6;
-  }
-
-  .closing-statement {
-    background: var(--yellow);
-    color: var(--ink);
-    padding: 32px;
-    margin-top: 40px;
-  }
-
-  .closing-statement p {
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.6;
-  }
-
-  .sign-block {
-    margin-top: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    border-top: 1px solid #333;
-    padding-top: 24px;
-  }
-
-  .sign-block .brand {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 900;
-    color: var(--yellow);
-  }
-
-  .sign-block .details {
-    font-size: 11px;
-    color: #666;
-    text-align: right;
-    line-height: 1.8;
-  }
-
-  /* ── PAGE DIVIDER ── */
-  .page-break {
-    height: 2px;
-    background: var(--yellow);
-    margin: 0;
-  }
-
-  /* ── UTILITY ── */
+  /* ── TWO COL & IDEA ── */
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 32px;
     margin-top: 32px;
   }
 
   .col-body {
-    font-size: 13px;
-    color: #555;
+    font-size: 14px;
+    color: var(--text-muted);
     line-height: 1.75;
   }
 
@@ -805,8 +528,10 @@
 
   .highlight-pill {
     display: inline-block;
-    background: var(--yellow);
-    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(99, 102, 241, 0.28);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -816,98 +541,1600 @@
     margin-bottom: 12px;
   }
 
-  @media print {
-    .section-page, .cover, .toc-page { page-break-after: always; }
+  .idea-quote {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 28px 32px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    box-shadow: var(--shadow-card);
   }
 
-  /* ── DROPPING SOON BANNER ── */
-  .dropping-soon-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--orange) 100%);
-    color: var(--white);
-    padding: 20px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    z-index: 9999;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
-    animation: slideUp 0.6s ease-out;
+  .idea-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
   }
 
-  @keyframes slideUp {
-    from {
-      transform: translateY(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
   }
 
-  .banner-text {
-    flex: 1;
-  }
-
-  .banner-label {
-    font-size: 10px;
+  .idea-card .dept {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.2em;
     text-transform: uppercase;
-    opacity: 0.9;
-    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    margin-bottom: 8px;
   }
 
-  .banner-title {
-    font-family: 'Fraunces', serif;
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.02em;
+  .idea-card p {
+    font-size: 14px;
+    color: var(--text-muted);
   }
 
-  .banner-action {
-    padding: 12px 28px;
-    background: var(--white);
-    color: var(--teal);
-    border: none;
-    border-radius: 100px;
-    font-size: 12px;
+  /* ── ZONES ── */
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .zone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .zone-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+  .zone-card.z-a, .zone-card.z-b, .zone-card.z-c, .zone-card.z-d, .zone-card.z-e { border-top-color: var(--border); }
+
+  .zone-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    color: var(--accent);
+    background: var(--accent-soft);
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .zone-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .zone-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .zone-items li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .zone-items li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── TIERS ── */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .tier-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tier-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+  .tier-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .tier-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .tier-req, .tier-access {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ── GOALS ── */
+  .goals-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .goal-item {
+    display: flex;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .goal-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cyan);
     flex-shrink: 0;
   }
 
-  .banner-action:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  .goal-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .goal-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── BENEFITS ── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .benefit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .benefit-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+  .benefit-icon {
+    font-size: 22px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .benefit-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .benefit-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── GOVERNANCE ── */
+  .gov-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .gov-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gov-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    border-radius: 10px;
+  }
+
+  .gov-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .gov-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── FUNDING / LOW-COST SUPPORT ── */
+  .funding-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .funding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 24px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .funding-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+  .funding-card.f1 {
+    grid-column: 1 / -1;
+    background:
+      linear-gradient(135deg, rgba(255, 205, 150, 0.13) 0%, rgba(74, 65, 56, 0.26) 100%);
+    backdrop-filter: blur(18px) saturate(155%);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+    border: 1px solid rgba(255, 205, 150, 0.36);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 238, 214, 0.28),
+      0 18px 40px -16px rgba(24, 16, 9, 0.55);
+    padding: 30px 28px;
+  }
+  .funding-card.f1:hover {
+    border-color: rgba(255, 205, 150, 0.62);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 238, 214, 0.4),
+      0 20px 44px -14px rgba(255, 205, 150, 0.18);
+  }
+  [data-theme="light"] .funding-card.f1 {
+    background:
+      linear-gradient(135deg, rgba(255, 250, 238, 0.94) 0%, rgba(253, 240, 212, 0.78) 100%);
+    border: 1px solid rgba(212, 160, 84, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 14px 32px -14px rgba(168, 118, 44, 0.18);
+  }
+  [data-theme="light"] .funding-card.f1:hover {
+    border-color: rgba(212, 160, 84, 0.65);
+  }
+  .funding-card.f1 .funding-tag {
+    background: rgba(255, 205, 150, 0.15);
+    border-color: rgba(255, 205, 150, 0.38);
+    color: #f6d5a4;
+  }
+  [data-theme="light"] .funding-card.f1 .funding-tag {
+    background: rgba(217, 155, 67, 0.12);
+    border-color: rgba(217, 155, 67, 0.35);
+    color: #7c5218;
+  }
+  .funding-card.f2, .funding-card.f3, .funding-card.f4, .funding-card.f5, .funding-card.f6 { border-top-color: var(--border); }
+
+  .funding-amount {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .funding-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .funding-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .funding-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 100px;
+    display: inline-block;
+  }
+
+  .funding-disclaimer {
+    background: var(--accent-soft);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-track {
+    margin-top: 36px;
+    border-left: 2px solid var(--border-strong);
+    padding-left: 28px;
+  }
+
+  .roadmap-item {
+    position: relative;
+    padding-bottom: 28px;
+  }
+
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .roadmap-phase {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .roadmap-item h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .roadmap-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 680px;
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .outcome-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .outcome-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .outcome-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .outcome-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ── REQUEST / FOOTER ── */
+  #request.section-page {
+    max-width: 100%;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
+      var(--bg-alt);
+    border-top: 1px solid var(--border);
+    padding: 88px 48px 116px;
+  }
+
+  #request > * {
+    max-width: 1104px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #request .section-heading { color: var(--text) !important; }
+  #request .section-sub { color: var(--text-muted) !important; }
+
+  .request-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .request-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .request-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+
+  .request-card h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .request-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .closing-statement {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+  }
+
+  .closing-statement p {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .sign-block {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .sign-block .brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+
+  .sign-block .details {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── FLOATING STATUS PILL ── */
+  .dropping-soon-banner {
+    position: fixed;
+    right: 24px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--pill-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+    animation: heroFadeUp 0.6s 0.5s ease both;
+  }
+
+  .banner-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+  }
+
+  .banner-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .banner-action {
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  .banner-action:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── KEYFRAMES ── */
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatOrb {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(24px, 18px) scale(1.08); }
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(0.9); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .saas-nav { padding: 12px 24px; }
+    .saas-nav-links { display: none; }
+    .cover { padding: 32px 24px 40px; }
+    .toc-page, .section-page, #request.section-page { padding: 64px 24px; }
+    #request.section-page { padding-bottom: 120px; }
+    .eng-spec-strip { grid-template-columns: repeat(2, 1fr); }
+    .toc-grid, .idea-cards, .zones-grid, .tiers-grid, .funding-grid,
+    .benefits-grid, .outcomes-grid, .request-grid, .two-col, .goals-list, .gov-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .eng-spec-strip, .toc-grid, .idea-cards, .zones-grid, .tiers-grid,
+    .funding-grid, .benefits-grid, .outcomes-grid, .request-grid,
+    .two-col, .goals-list, .gov-grid {
+      grid-template-columns: 1fr;
+    }
+    .cover-bottom { gap: 20px; }
+    .sign-block { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .sign-block .details { text-align: left; }
+    .dropping-soon-banner { left: 16px; right: 16px; bottom: 16px; justify-content: space-between; }
+    .section-number { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
   }
 
   @media print {
-    .dropping-soon-banner { display: none; }
+    .dropping-soon-banner, .saas-nav { display: none; }
   }
+
+  /* ── SVG ICON STYLING ── */
+  .svg-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .gov-icon {
+    color: var(--accent);
+  }
+
+  .benefit-icon {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .access-callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--emerald);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .access-callout strong { color: var(--text); }
+
+  .vlan-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-subtle);
+    margin-top: 20px;
+    line-height: 1.65;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  /* ── INTERACTIVE VIEW SWITCHER BAR ── */
+  .hub-bar-wrap {
+    position: sticky;
+    top: 57px;
+    z-index: 900;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 48px;
+  }
+
+  .hub-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hub-bar::-webkit-scrollbar { display: none; }
+
+  .hub-tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+
+  .hub-tab:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .hub-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* ── INTERACTIVE ZONE FILTER & TIER STEPPER ── */
+  .zone-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .zone-filter-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .zone-filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .zone-filter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .zone-card.is-hidden { display: none; }
+
+  .tier-card {
+    cursor: pointer;
+  }
+  .tier-card.active-tier {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-hover);
+  }
+
+  /* ── INTERACTIVE APPROVAL CHECKLIST ── */
+  .approval-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .approval-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .request-card {
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .request-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .request-card.approved {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 1px var(--emerald), 0 10px 28px -10px rgba(16, 185, 129, 0.25);
+  }
+
+  .approval-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-subtle);
+  }
+
+  .request-card.approved .approval-badge {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .section-hidden { display: none !important; }
+
+  /* ── MOBILE TYPOGRAPHY & COMPACT POLISH ── */
+  @media (max-width: 960px) {
+    .hub-bar-wrap { padding: 10px 24px; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .saas-nav { padding: 10px 16px; gap: 10px; }
+    .saas-nav-brand { font-size: 14px; white-space: nowrap; }
+    .nav-actions { gap: 8px; }
+    .theme-toggle, .saas-nav-cta {
+      padding: 6px 10px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .hub-bar-wrap { top: 53px; padding: 8px 16px; }
+    .cover { padding: 24px 18px 32px; min-height: auto; }
+    .cover-hero { padding: 28px 0 24px; }
+    .lab-zero-title { font-size: clamp(44px, 14vw, 60px); }
+    .cover-tagline { font-size: 14.5px; margin-top: 16px; }
+    .cover-eyebrow { font-size: 10px; padding: 5px 10px; margin-bottom: 16px; }
+    .toc-page, .section-page, #request.section-page { padding: 44px 18px; }
+    #request.section-page { padding-bottom: 110px; }
+    .toc-header h2, .section-heading { font-size: 25px; }
+    .toc-header p, .section-sub { font-size: 14px; }
+    .idea-quote { font-size: 15px; padding: 18px 20px; }
+    .funding-amount { font-size: 22px; }
+    .outcome-value { font-size: 24px; }
+    .eng-spec-val { font-size: 14px; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     EXACT GLASSY NAVIGATION TABS V7 (codexrui.com/components/glassy-navigation-tabs-v7)
+     ══════════════════════════════════════════════════════════════ */
+  .v7-header {
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    padding: 14px 24px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    pointer-events: none;
+  }
+
+  .v7-header > * { pointer-events: auto; }
+
+  .v7-theme-btn {
+    border-radius: 100px;
+    padding: 10px 14px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 12px 30px -10px rgba(0,0,0,0.35);
+    flex-shrink: 0;
+  }
+
+  .tumble {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --pad: 6px;
+    --tab-h: 50px;
+    --r: 24px;
+    --r-slab: calc(var(--r) - var(--pad));
+    --ink: #1d1814;
+    --led: 255, 205, 150;
+    width: min(560px, 100%);
+    position: relative;
+  }
+
+  .bar {
+    position: relative;
+    height: calc(var(--tab-h) + var(--pad) * 2);
+    padding: var(--pad);
+    border-radius: var(--r);
+    transform-style: preserve-3d;
+    will-change: transform;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(140deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%),
+      rgba(74, 65, 56, 0.42);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 26px rgba(255, 255, 255, 0.07),
+      0 34px 70px -28px rgba(24, 16, 9, 0.72),
+      0 8px 20px -8px rgba(24, 16, 9, 0.3);
+    z-index: 0;
+  }
+
+  [data-theme="light"] .bar::before {
+    background:
+      linear-gradient(140deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 100%),
+      rgba(50, 44, 38, 0.48);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .bar-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bar-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  }
+
+  .bar-shock {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 140px;
+    height: 140px;
+    margin: -70px 0 0 -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--led), 0.52) 0%, rgba(255, 255, 255, 0.28) 38%, transparent 72%);
+    opacity: 0;
+    transform: scale(0.2);
+    pointer-events: none;
+  }
+
+  .bar-sweep {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -140px;
+    width: 120px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transform: skewX(-18deg);
+    animation: barSweep 8s ease-in-out infinite;
+  }
+
+  @keyframes barSweep {
+    0%, 72% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+    78% { opacity: 1; }
+    96% { transform: translateX(780px) skewX(-18deg); opacity: 0; }
+    100% { transform: translateX(780px) skewX(-18deg); opacity: 0; }
+  }
+
+  .bar-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    pointer-events: none;
+    z-index: 5;
+    background:
+      radial-gradient(120px 28px at var(--rx, 60px) 0%, rgba(255, 255, 255, calc(0.95 * var(--rim, 0.6))), transparent 72%),
+      radial-gradient(120px 28px at var(--rx2, 500px) 100%, rgba(var(--led), calc(0.65 * var(--rim, 0.6))), transparent 72%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  }
+
+  .slab-shadow {
+    position: absolute;
+    top: calc(var(--pad) + 5px);
+    left: var(--pad);
+    height: var(--tab-h);
+    border-radius: var(--r-slab);
+    background: rgba(16, 10, 5, 0.42);
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, width;
+  }
+
+  .slab-glow {
+    position: absolute;
+    bottom: -14px;
+    left: 0;
+    width: 140px;
+    height: 36px;
+    margin-left: -70px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(var(--led), 0.5) 0%, transparent 72%);
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, opacity;
+  }
+
+  .slab-scene {
+    position: absolute;
+    inset: var(--pad);
+    perspective: 480px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .slab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: var(--tab-h);
+    transform-style: preserve-3d;
+    transform-origin: 0 50%;
+    will-change: transform, width;
+  }
+
+  .slab-sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-slab);
+    transform: translateZ(var(--z, 0px));
+    backface-visibility: visible;
+  }
+
+  .slab-face {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.56) 52%, rgba(255, 255, 255, 0.68));
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -9px 12px -10px rgba(var(--led), 0.95);
+    overflow: hidden;
+  }
+
+  .slab-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, calc(0.55 * var(--lit, 0))) 50%, transparent 80%);
+    transform: translateX(calc(var(--sheen, 0) * 60%));
+  }
+
+  .slab-inner {
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .tabs {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--count, 5), 1fr);
+    height: var(--tab-h);
+    list-style: none;
+  }
+
+  .tab-item { display: flex; }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    --cover: clamp(0, calc((var(--on, 0) - 0.55) / 0.45), 1);
+    color: color-mix(in srgb, #ffffff, var(--ink) calc(var(--cover) * 100%));
+    transition: color 0.14s linear;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tab-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    will-change: transform;
+  }
+
+  .tab-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .tab[data-landed] .tab-icon {
+    animation: v7LandHop 0.42s var(--ease);
+  }
+
+  @keyframes v7LandHop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-3px) scale(1.14); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @media (max-width: 640px) {
+    .v7-header {
+      padding: 10px 12px 6px;
+      gap: 8px;
+    }
+    .tumble {
+      --pad: 5px;
+      --tab-h: 42px;
+      --r: 18px;
+      flex: 1;
+      min-width: 0;
+    }
+    .tab-label { display: none; }
+    .tab-icon { width: 18px; height: 18px; }
+    .v7-theme-btn { padding: 8px 10px; font-size: 11px; }
+    .v7-theme-btn span { display: none; }
+  }
+
+
+  /* ── REACT BITS PATTERN WAVES (OGL WEBGL2) ── */
+  .pattern-waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .cover {
+    background: var(--bg);
+  }
+  [data-theme="dark"] .cover {
+    background: #000000;
+  }
+
+  /* ── BALANCED V7 GLASSMORPHISM FOR BUTTONS & CLICKABLES ── */
+  .btn-primary, .btn-ghost, .hub-tab, .zone-filter-btn, .banner-action {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(140deg, rgba(99, 102, 241, 0.85), rgba(79, 70, 229, 0.72));
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 12px 28px -10px rgba(79, 70, 229, 0.55);
+  }
+
+  .btn-ghost {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-theme="light"] .btn-ghost {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 8px 20px -10px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Subtle diagonal glass sheen matching .bar-sweep */
+  .btn-primary::after, .btn-ghost::after, .banner-action::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: -60%;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover::after, .btn-ghost:hover::after, .banner-action:hover::after {
+    left: 125%;
+  }
+
+  .hub-tab, .zone-filter-btn {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  [data-theme="light"] .hub-tab, [data-theme="light"] .zone-filter-btn {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.7));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .hub-tab.active, .zone-filter-btn.active {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 6px 18px -6px rgba(99, 102, 241, 0.45);
+  }
+
+  .toc-item, .tier-card, .request-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+
+  /* ── HERO 2-COLUMN + 3D MODEL VIEWER ── */
+  .cover-hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 36px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 0 28px;
+  }
+
+  .cover-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: heroFadeUp 0.85s 0.3s ease both;
+  }
+
+  .model-viewer-wrap {
+    width: 100%;
+    height: 440px;
+    position: relative;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 55%, rgba(99, 102, 241, 0.12), transparent 70%);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+
+  .model-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-subtle);
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+
+  /* ── MATCH FLOATING STATUS PILL TO V7 NAVBAR ── */
+  .dropping-soon-banner {
+    border-radius: 24px;
+    padding: 8px 10px 8px 20px;
+    background:
+      linear-gradient(140deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%),
+      rgba(74, 65, 56, 0.48);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.46),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -9px 14px -10px rgba(255, 205, 150, 0.45),
+      0 24px 50px -20px rgba(24, 16, 9, 0.72);
+  }
+
+  [data-theme="light"] .dropping-soon-banner {
+    background:
+      linear-gradient(140deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.25) 100%),
+      rgba(50, 44, 38, 0.48);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .dropping-soon-banner .banner-label {
+    color: rgba(255, 205, 150, 0.95);
+  }
+
+  .dropping-soon-banner .banner-title {
+    color: #ffffff;
+  }
+
+  .dropping-soon-banner .banner-action {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+    color: #1d1814;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-weight: 700;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      inset 0 -7px 10px -8px rgba(255, 205, 150, 0.85);
+  }
+
+  /* ── WRITE A REVIEW BOX ── */
+  .review-box {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .review-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .review-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .review-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .review-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .review-field label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .review-field input, .review-field select, .review-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .review-field input:focus, .review-field select:focus, .review-field textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .verdict-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .verdict-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .verdict-pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .review-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .review-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--emerald);
+  }
+
+  @media (max-width: 960px) {
+    .cover-hero { grid-template-columns: 1fr; gap: 24px; }
+    .model-viewer-wrap { height: 320px; }
+  }
+
+  @media (max-width: 640px) {
+    .model-viewer-wrap { height: 260px; }
+    .review-row { grid-template-columns: 1fr; }
+    .review-box { padding: 20px; }
+    .dropping-soon-banner { border-radius: 18px; padding: 8px 10px 8px 14px; }
+  }
+
 </style>
 </head>
 <body>
 
+<!-- ══════════════════════════════════ GLASSY NAV V7 ═══════════════════════════ -->
+<header class="v7-header">
+  <div class="tumble" style="--count: 5;">
+    <nav class="bar" id="v7-nav" aria-label="Primary" data-ready="true"
+         style="transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1); --rx: 56px; --rx2: 504px; --rim: 0.62;">
+      <span class="bar-clip" aria-hidden="true">
+        <span class="bar-grain"></span>
+        <span class="bar-shock" id="v7-shock"></span>
+        <span class="bar-sweep"></span>
+      </span>
+      <span class="slab-shadow" id="v7-shadow" aria-hidden="true"></span>
+      <span class="slab-glow" id="v7-glow" aria-hidden="true"></span>
+      <div class="slab-scene" aria-hidden="true">
+        <div class="slab" id="v7-slab" style="width: 108px; transform: translate3d(0px, 0px, 0px) rotateY(0deg); --lit: 0; --sheen: 0;">
+          <i class="slab-sheet slab-face" style="--z: -5px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: -3.5714px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: -2.1428px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: -0.7142px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: 0.7142px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: 2.1428px;"></i>
+          <i class="slab-sheet slab-inner" style="--z: 3.5714px;"></i>
+          <i class="slab-sheet slab-face" style="--z: 5px;"></i>
+        </div>
+      </div>
+      <ul class="tabs">
+        <li class="tab-item">
+          <a class="tab" href="#idea" draggable="false" aria-current="page" aria-label="Overview" style="--i: 0; --on: 1;" data-landed="">
+            <span class="tab-inner">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="tab-label">Overview</span>
+            </span>
+          </a>
+        </li>
+        <li class="tab-item">
+          <a class="tab" href="#zones" draggable="false" aria-label="Zones" style="--i: 1; --on: 0;">
+            <span class="tab-inner">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="tab-label">Zones</span>
+            </span>
+          </a>
+        </li>
+        <li class="tab-item">
+          <a class="tab" href="#funding" draggable="false" aria-label="Support" style="--i: 2; --on: 0;">
+            <span class="tab-inner">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span class="tab-label">Support</span>
+            </span>
+          </a>
+        </li>
+        <li class="tab-item">
+          <a class="tab" href="#roadmap" draggable="false" aria-label="Roadmap" style="--i: 3; --on: 0;">
+            <span class="tab-inner">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span class="tab-label">Roadmap</span>
+            </span>
+          </a>
+        </li>
+        <li class="tab-item">
+          <a class="tab" href="#request" draggable="false" aria-label="Approvals" style="--i: 4; --on: 0;">
+            <span class="tab-inner">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="tab-label">Request</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <span class="bar-rim" aria-hidden="true"></span>
+    </nav>
+  </div>
+  <button id="theme-toggle" class="theme-toggle v7-theme-btn" type="button" aria-label="Toggle Day or Night theme">
+    <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <span>Day</span>
+  </button>
+</header>
+
 <!-- ══════════════════════════════════ COVER ══════════════════════════════════ -->
 <div class="cover">
+  <div id="pattern-waves-root" class="pattern-waves" aria-hidden="true"></div>
   <div class="cover-top">
     <span class="cover-tag">Official Proposal · 2026</span>
     <span class="cover-badge">CGIT Jagdalpur · Chhattisgarh</span>
   </div>
 
   <div class="cover-hero">
-    <div class="cover-eyebrow">Proposed by CS AI&ML · Batch 2025–29</div>
+    <div class="cover-left">
+    <div class="cover-eyebrow">CGIT JAGDALPUR · CS AI&amp;ML &amp; ROBOTICS AI · BATCH 2025–29</div>
     <div class="lab-zero-title">LAB<br><span>ZERO</span></div>
-    <p class="cover-tagline">A faculty-supervised, student-led innovation space where ideas from every department come to life — together.</p>
+    <p class="cover-tagline">A faculty-supervised, student-led engineering innovation space where CS, ECE, Mechanical, and Civil students build real hardware &amp; AI systems together.</p>
+    <div class="hero-actions">
+      <a href="#zones" class="btn-primary">Explore 5 Lab Zones ↓</a>
+      <a href="#request" class="btn-ghost">Review 4 Approvals →</a>
+    </div>
+    <div class="eng-spec-strip">
+      <div class="eng-spec-item">
+        <div class="eng-spec-val">5 ZONES</div>
+        <div class="eng-spec-lbl">Compute · Embedded · Fab · Demo · Infra</div>
+      </div>
+      <div class="eng-spec-item">
+        <div class="eng-spec-val">4 TIERS</div>
+        <div class="eng-spec-lbl">Merit-gated access &amp; safety sign-off</div>
+      </div>
+      <div class="eng-spec-item">
+        <div class="eng-spec-val">NAAC + IQAC</div>
+        <div class="eng-spec-lbl">Criteria III &amp; V outcome tracking</div>
+      </div>
+      <div class="eng-spec-item">
+        <div class="eng-spec-val">₹0 CAPEX</div>
+        <div class="eng-spec-lbl">Zero institutional budget to launch</div>
+      </div>
+    </div>
+      </div>
+    <div class="cover-right">
+      <div id="model-viewer-root" class="model-viewer-wrap" aria-label="Interactive 3D Lab Model"></div>
+      <div class="model-hint">Drag to rotate · Pinch/⌘+Scroll to zoom · Double-click to reset</div>
+    </div>
   </div>
 
   <div class="cover-bottom">
@@ -921,7 +2148,7 @@
     </div>
     <div>
       <div class="cover-meta-label">Date</div>
-      <div class="cover-meta-value">June 2026</div>
+      <div class="cover-meta-value">December 2026</div>
     </div>
   </div>
 </div>
@@ -979,8 +2206,8 @@
     <a class="toc-item" href="#funding">
       <span class="toc-num">07</span>
       <div class="toc-text">
-        <h4>Funding Avenues</h4>
-        <p>Potential grants &amp; opportunities</p>
+        <h4>Low-Cost Support</h4>
+        <p>College-first, zero-risk model</p>
       </div>
     </a>
     <a class="toc-item" href="#roadmap">
@@ -1041,6 +2268,15 @@
   <h2 class="section-heading">Five Innovation Zones</h2>
   <p class="section-sub">One shared open room — five areas of focused activity. Students naturally cross over, collaborate, and learn from each other.</p>
 
+  <div class="zone-filters" role="group" aria-label="Filter Lab Zones">
+    <button class="zone-filter-btn active" data-zone="all">All 5 Zones</button>
+    <button class="zone-filter-btn" data-zone="z-a">Zone A · Compute</button>
+    <button class="zone-filter-btn" data-zone="z-b">Zone B · Embedded</button>
+    <button class="zone-filter-btn" data-zone="z-c">Zone C · Fab</button>
+    <button class="zone-filter-btn" data-zone="z-d">Zone D · Ideas</button>
+    <button class="zone-filter-btn" data-zone="z-e">Zone E · Infra</button>
+  </div>
+
   <div class="zones-grid">
     <div class="zone-card z-a">
       <div class="zone-letter">A</div>
@@ -1094,7 +2330,7 @@
     </div>
   </div>
 
-  <p style="font-size:11px; color:#999; margin-top:20px; line-height:1.6;">Zone E operates on a dedicated VLAN configured and approved by the college IT administration. All student activities within this zone are isolated from the main campus network and conducted under faculty supervision in accordance with college IT policies.</p>
+  <p class="vlan-note">Zone E operates on a dedicated VLAN configured and approved by the college IT administration. All student activities within this zone are isolated from the main campus network and conducted under faculty supervision in accordance with college IT policies.</p>
 </div>
 
 <!-- ══════════════════════════════════ 03 — MEMBERSHIP ══════════════════════ -->
@@ -1132,7 +2368,7 @@
     </div>
   </div>
 
-  <div style="background:var(--white); border-left:3px solid var(--teal); padding:16px 20px; margin-top:28px; font-size:12px; color:#555; line-height:1.7;">
+  <div class="access-callout">
     <strong>Access Control:</strong> All tier advancements require faculty advisor approval. Equipment usage is logged. Safety training is mandatory before any hands-on activity. A signed code of conduct is required for Tier 2 and above.
   </div>
 </div>
@@ -1201,63 +2437,63 @@
 
   <div class="gov-grid">
     <div class="gov-item">
-      <div class="gov-icon">👨‍🏫</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <div class="gov-content">
         <h4>Faculty Supervision Structure</h4>
         <p>A designated Faculty Advisor oversees all Lab Zero operations with sign-off authority on equipment use, tier advancement, and project activities. Regular reviews with HOD.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">📋</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
       <div class="gov-content">
         <h4>Equipment Usage Policy</h4>
         <p>All equipment use is logged in a physical register. Tier 2+ members may use equipment only after completing safety training and signing the usage policy document.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">🦺</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
       <div class="gov-content">
         <h4>Safety Training Requirements</h4>
         <p>Mandatory safety orientation before any hands-on activity. Specific training required for tools, soldering equipment, and electrical components. Faculty-conducted annually.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">🔐</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <div class="gov-content">
         <h4>Access Control Procedure</h4>
         <p>Physical access only during designated lab hours. All entries logged. Faculty advisor must be reachable during all active sessions. After-hours access requires written approval.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">📦</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
       <div class="gov-content">
         <h4>Asset Register Maintenance</h4>
         <p>A formal asset register of all equipment, components, and donated materials is maintained, updated quarterly, and submitted to the HOD and accounts department.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">🌐</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
       <div class="gov-content">
         <h4>IT Policy Compliance</h4>
         <p>Zone E's dedicated VLAN is configured and maintained by the college IT administration. Student activities operate within isolated environments per college IT policy. No modification of main campus network.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">📜</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
       <div class="gov-content">
         <h4>Code of Conduct</h4>
         <p>All members sign a code of conduct covering responsible equipment use, academic integrity, respectful collaboration, and consequences for violations. Enforced by the Faculty Advisor.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">🚨</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21h14"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div>
       <div class="gov-content">
         <h4>Incident Reporting Mechanism</h4>
         <p>Any equipment damage, safety concern, or policy breach is documented and reported to the Faculty Advisor and HOD within 24 hours via a standardized incident report form.</p>
       </div>
     </div>
     <div class="gov-item">
-      <div class="gov-icon">🔄</div>
+      <div class="gov-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div>
       <div class="gov-content">
         <h4>Annual Review Process</h4>
         <p>Lab Zero's constitution, membership records, project outcomes, asset register, and compliance status are reviewed annually by the Faculty Advisor and HOD with a written report to IQAC.</p>
@@ -1276,52 +2512,52 @@
 
   <div class="benefits-grid">
     <div class="benefit-card">
-      <span class="benefit-icon">🏛️</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4l8-5Z"/></svg></span>
       <h4>NAAC Objectives</h4>
       <p>Supports Criterion III (Research &amp; Innovation) and Criterion V (Student Support) in NAAC assessment framework.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">📊</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
       <h4>IQAC Initiatives</h4>
       <p>Provides documented, measurable outcomes for IQAC reports — projects, workshops, industry collaborations.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">⚙️</span>
-      <h4>AICTE Innovation Ecosystem</h4>
-      <p>Aligns with AICTE's IDEA Lab philosophy and positions CGIT for future scheme eligibility.</p>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2"/></svg></span>
+      <h4>AICTE &amp; NEP Alignment</h4>
+      <p>Aligns with AICTE's hands-on STEM guidelines and NEP 2020 project-based learning without requiring new capital outlay.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">🎯</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
       <h4>Outcome-Based Education</h4>
       <p>Hands-on project work directly supports OBE program outcomes and graduate attributes.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">🔗</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
       <h4>Interdisciplinary Collaboration</h4>
       <p>First structured cross-department student workspace — a differentiator for institutional rankings.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">💼</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
       <h4>Employability Enhancement</h4>
       <p>Real project portfolios and practical skills improve graduate placement outcomes.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">🚀</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span>
       <h4>Startup Culture</h4>
       <p>Nurtures entrepreneurial thinking aligned with national initiatives like Startup India and AICTE Innovation Cell.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">🏭</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg></span>
       <h4>Industry Readiness</h4>
       <p>Hands-on experience with industry-relevant tools bridges the gap between academic learning and professional practice.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">🔬</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
       <h4>Research &amp; Project Culture</h4>
       <p>Supports a pipeline of student research projects, paper submissions, and intellectual property development.</p>
     </div>
     <div class="benefit-card">
-      <span class="benefit-icon">📁</span>
+      <span class="benefit-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
       <h4>Student Portfolio Development</h4>
       <p>Every project built here becomes a verifiable portfolio piece for higher education and job applications.</p>
     </div>
@@ -1333,50 +2569,50 @@
   <div class="section-number">07</div>
   <div class="section-label">Section 07</div>
 
-  <h2 class="section-heading">Funding Avenues</h2>
-  <p class="section-sub">Lab Zero requires zero institutional budget to begin. Once operational outcomes are documented, several government, academic, CSR, and industry-supported funding opportunities may be explored.</p>
+  <h2 class="section-heading">Sustainable, Low-Cost Support</h2>
+  <p class="section-sub">Lab Zero launches at ₹0 and stays intentionally lean. Instead of asking management for heavy capital or risky external matching grants, support grows organically from existing college budgets only after real outcomes are proven.</p>
 
   <div class="funding-grid">
     <div class="funding-card f1">
-      <div class="funding-amount">~₹1 Cr</div>
-      <div class="funding-name">AICTE IDEA Lab Scheme</div>
-      <div class="funding-note">AICTE funds innovation labs for STEM hands-on learning. CGIT may be eligible subject to applicable scheme guidelines, institutional approvals, and funding criteria.</div>
-      <span class="funding-tag">aicte-india.org</span>
+      <div class="funding-amount">₹0</div>
+      <div class="funding-name">Existing Campus Assets</div>
+      <div class="funding-note">Uses an underutilized room, surplus/idle college PCs, and students' personal gear with 100% open-source software (zero licensing cost).</div>
+      <span class="funding-tag">Phase 1 · Immediate</span>
     </div>
     <div class="funding-card f2">
-      <div class="funding-amount">~₹30 L</div>
-      <div class="funding-name">AICTE Lab Development Scheme</div>
-      <div class="funding-note">A potential avenue for infrastructure, workshops, and computing facilities. Separate from IDEA Lab. Subject to scheme cycle and institutional eligibility.</div>
-      <span class="funding-tag">Institutional Development</span>
+      <div class="funding-amount">Micro</div>
+      <div class="funding-name">Departmental Consumables</div>
+      <div class="funding-note">Once Semester 1 projects ship, minimal recurring needs (solder, wires, filament) fit within existing departmental contingency limits—no new budget head required.</div>
+      <span class="funding-tag">Existing College Budget</span>
     </div>
     <div class="funding-card f3">
-      <div class="funding-amount">CSR</div>
-      <div class="funding-name">NMDC — Bastar Education</div>
-      <div class="funding-note">NMDC has an active Bastar education CSR focus. Outreach for innovation lab support may be explored in future phases, subject to NMDC CSR guidelines and approval.</div>
-      <span class="funding-tag">NMDC Limited</span>
+      <div class="funding-amount">Pooled</div>
+      <div class="funding-name">Student Activity &amp; Club Funds</div>
+      <div class="funding-note">Inter-department workshops, demo days, and hackathon prep can be co-funded through CGIT's existing student activity and technical club allocations.</div>
+      <span class="funding-tag">Zero Extra Burden</span>
     </div>
     <div class="funding-card f4">
-      <div class="funding-amount">60:40</div>
-      <div class="funding-name">RUSA 2.0 Infrastructure Grant</div>
-      <div class="funding-note">Centrally sponsored scheme for state colleges. Lab upgrades and computing may qualify. Chhattisgarh is an active RUSA participant. Subject to state and central approval.</div>
-      <span class="funding-tag">rusa.nic.in</span>
+      <div class="funding-amount">Free Kits</div>
+      <div class="funding-name">e-Yantra (eLSI) — IIT Bombay</div>
+      <div class="funding-note">Provides robotics kits to NKN-connected colleges once a faculty coordinator completes the online eLSI MOOC. No hardware purchase cost to CGIT.</div>
+      <span class="funding-tag">e-yantra.org · Faculty-Led</span>
     </div>
     <div class="funding-card f5">
-      <div class="funding-amount">₹1 L</div>
-      <div class="funding-name">Smart India Hackathon Prize</div>
-      <div class="funding-note">SIH winners receive ₹1 lakh per team. Participating in SIH is a reachable early milestone that could partially seed lab resources.</div>
-      <span class="funding-tag">sih.gov.in · Annual</span>
+      <div class="funding-amount">Optional</div>
+      <div class="funding-name">Alumni &amp; Local CSR Support</div>
+      <div class="funding-note">Once prototypes are built, voluntary alumni or local CSR outreach (such as NMDC Bastar initiatives) can sponsor specific kits—never a prerequisite to operate.</div>
+      <span class="funding-tag">Zero Institutional Obligation</span>
     </div>
     <div class="funding-card f6">
-      <div class="funding-amount">Free</div>
-      <div class="funding-name">e-Yantra &amp; FOSSEE — IIT Bombay</div>
-      <div class="funding-note">Free robotics kits and hardware grants for NKN-connected colleges. CGIT's NKN membership makes this a viable early-stage avenue to pursue.</div>
-      <span class="funding-tag">e-yantra.org · fossee.in</span>
+      <div class="funding-amount">Year 2+</div>
+      <div class="funding-name">Faculty-Led Institutional Grants</div>
+      <div class="funding-note">Documented IQAC/NAAC outcomes give CGIT administration optional leverage for standard schemes (e.g., AICTE MODROBS or PM-USHA) only if management chooses to pursue them.</div>
+      <span class="funding-tag">Administration's Discretion</span>
     </div>
   </div>
 
   <div class="funding-disclaimer">
-    <strong>Note:</strong> All funding references above represent potential future opportunities to be explored in subsequent phases. Actual eligibility, amounts, and timelines are subject to applicable scheme guidelines, institutional approvals, and funding cycles. No financial commitment from the institution is required to initiate Lab Zero.
+    <strong>Why It Stays Within Budget:</strong> Student Maintainers handle daily upkeep and peer training, eliminating new staffing costs. Management only scales support incrementally after seeing verified projects, IQAC documentation, and student engagement—zero financial risk, zero surprise liabilities.
   </div>
 </div>
 
@@ -1402,17 +2638,17 @@
     <div class="roadmap-item">
       <div class="roadmap-phase">Month 2–3</div>
       <h4>Phase 3 — First Projects</h4>
-      <p>First cross-department projects begin. Apply for e-Yantra kit. Request IT department approval for dedicated VLAN. Run first inter-department workshop. Document all outcomes for IQAC.</p>
+      <p>First cross-department projects begin. Request IT department approval for dedicated VLAN. Run first inter-department workshop using existing student/club resources. Document all outcomes for IQAC.</p>
     </div>
     <div class="roadmap-item">
       <div class="roadmap-phase">Semester 2</div>
-      <h4>Phase 4 — Apply for Funding</h4>
-      <p>With a working lab and documented outcomes, explore AICTE IDEA Lab application. Initiate NMDC CSR outreach. Register SIH team. Outcomes report submitted to HOD and IQAC.</p>
+      <h4>Phase 4 — Outcome-Backed Support</h4>
+      <p>Present Semester 1 outcomes report to HOD, Principal, and IQAC. Request minor consumable support from existing departmental contingency and explore faculty-led e-Yantra (eLSI) registration.</p>
     </div>
     <div class="roadmap-item" style="padding-bottom:0;">
       <div class="roadmap-phase">Year 2</div>
       <h4>Phase 5 — Official Recognition</h4>
-      <p>Lab Zero becomes a formally recognized institutional facility with budget, constitution, and annual intake. Founding batch transitions to mentor roles. Handover documentation complete.</p>
+      <p>Lab Zero becomes a formally recognized institutional facility with a modest, predictable annual consumable allocation and constitution. Founding batch transitions to mentor roles.</p>
     </div>
   </div>
 </div>
@@ -1450,7 +2686,7 @@
       <div class="outcome-note">Designed to run long after the founding batch graduates, with full handover documentation.</div>
     </div>
     <div class="outcome-card">
-      <div class="outcome-value">✓</div>
+      <div class="outcome-value"><svg class="svg-icon" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
       <div class="outcome-label">NAAC &amp; IQAC Aligned</div>
       <div class="outcome-note">Documented outcomes contribute directly to NAAC Criteria III &amp; V and IQAC annual reporting.</div>
     </div>
@@ -1465,27 +2701,79 @@
   <h2 class="section-heading" style="color:var(--white);">Our Request</h2>
   <p class="section-sub" style="color:#888;">The institution's contribution is minimal. The potential impact is substantial. We are seeking four specific approvals.</p>
 
+  <div class="approval-status-bar">
+    <span style="font-size:13px;color:var(--text-muted);">Interactive Sign-Off Preview — click cards to simulate approval</span>
+    <span id="approval-counter" class="approval-counter">0 / 4 APPROVALS SELECTED</span>
+  </div>
   <div class="request-grid">
     <div class="request-card">
+      <span class="approval-badge">PENDING</span>
       <div class="request-num">01</div>
       <h4>Official Permission</h4>
       <p>Permission to establish Lab Zero as an officially recognized faculty-supervised, student-led body at CGIT Jagdalpur, operating under the academic purview of the HOD and Principal.</p>
     </div>
     <div class="request-card">
+      <span class="approval-badge">PENDING</span>
       <div class="request-num">02</div>
       <h4>A Room</h4>
       <p>Allocation of one unused room or existing underutilized lab space for Lab Zero operations. No structural modifications are required at this stage.</p>
     </div>
     <div class="request-card">
+      <span class="approval-badge">PENDING</span>
       <div class="request-num">03</div>
       <h4>Faculty Advisor</h4>
       <p>Appointment of one faculty member as Lab Advisor — a supervisory and sign-off role. Active involvement is welcomed but not required beyond oversight and periodic review.</p>
     </div>
     <div class="request-card">
+      <span class="approval-badge">PENDING</span>
       <div class="request-num">04</div>
       <h4>IT Department Approval — VLAN</h4>
       <p>Permission for the IT department to configure a dedicated student VLAN on the existing campus network. All activity within this segment is isolated from the main college network and governed by IT policy.</p>
     </div>
+  </div>
+
+  <div class="review-box" id="write-review">
+    <div class="review-head">
+      <div>
+        <div class="section-label" style="margin-bottom:4px;">Feedback &amp; Endorsement</div>
+        <h3 class="review-title">Write a Review</h3>
+      </div>
+      <span class="approval-badge" style="position:static;">Direct to Akshay · Email</span>
+    </div>
+    <form id="review-form" class="review-form">
+      <div class="review-row">
+        <div class="review-field">
+          <label for="rev-name">Your Name</label>
+          <input id="rev-name" type="text" placeholder="Dr. / Prof. / Student Name" required />
+        </div>
+        <div class="review-field">
+          <label for="rev-role">Role</label>
+          <select id="rev-role">
+            <option value="Principal">Principal</option>
+            <option value="HOD">HOD</option>
+            <option value="Faculty Advisor">Faculty Advisor</option>
+            <option value="Student">Student</option>
+            <option value="Industry / Alumni">Industry / Alumni</option>
+          </select>
+        </div>
+      </div>
+      <div class="review-field">
+        <label>Verdict</label>
+        <div class="verdict-pills" role="group" aria-label="Review Verdict">
+          <button type="button" class="verdict-pill active" data-verdict="Approve Launch">Approve Launch</button>
+          <button type="button" class="verdict-pill" data-verdict="Discuss in Person">Discuss in Person</button>
+          <button type="button" class="verdict-pill" data-verdict="Needs Revision">Needs Revision</button>
+        </div>
+      </div>
+      <div class="review-field">
+        <label for="rev-msg">Comments / Suggestions</label>
+        <textarea id="rev-msg" rows="3" placeholder="Share feedback on room allocation, faculty oversight, or next steps..." required></textarea>
+      </div>
+      <div class="review-actions">
+        <button type="submit" class="btn-primary">Send Review via Email →</button>
+        <span id="review-status" class="review-status"></span>
+      </div>
+    </form>
   </div>
 
   <div class="closing-statement">
@@ -1495,22 +2783,1066 @@
   <div class="sign-block">
     <div class="brand">LAB ZERO</div>
     <div class="details">
-      Proposed by CS AI&ML &amp; Robotics AI · Batch 2025–2029<br>
+      Proposed by Akshay Bhagat &amp; Founding Team<br>
+      CS AI&amp;ML &amp; Robotics AI · Batch 2025–2029<br>
       CGIT Jagdalpur, Chhattisgarh<br>
-      May 2025<br>
-      <span style="margin-top: 8px; display: block; font-size: 10px; opacity: 0.8;">📧 <a href="mailto:ab6790332@gmail.com" style="color: inherit; text-decoration: none;">ab6790332@gmail.com</a></span>
+      December 2026<br>
+      <span style="margin-top: 8px; display: block; font-size: 10px; opacity: 0.8;"><svg class="svg-icon" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <a href="mailto:ab6790332@gmail.com" style="color: inherit; text-decoration: none;">ab6790332@gmail.com</a></span>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════ DROPPING SOON BANNER ══════════════════ -->
+<!-- ══════════════════════════════════ FLOATING STATUS PILL ══════════════════ -->
 <div class="dropping-soon-banner">
   <div class="banner-text">
-    <div class="banner-label">🚀 Coming Soon</div>
-    <div class="banner-title">Lab Zero is DROPPING SOON</div>
+    <div class="banner-label">CGIT JAGDALPUR · 2026</div>
+    <div class="banner-title">Lab Zero Proposal Ready</div>
   </div>
-  <button class="banner-action">Get Updates</button>
+  <a href="#request" class="banner-action" style="text-decoration:none;">4 Approvals</a>
 </div>
 
+<script>
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const sunSvg = '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const moonSvg = '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const saved = localStorage.getItem('labzero-theme') || 'dark';
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (btn) {
+        btn.innerHTML = theme === 'dark' ? sunSvg + '<span>Day</span>' : moonSvg + '<span>Night</span>';
+      }
+    }
+    applyTheme(saved);
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('labzero-theme', next);
+        applyTheme(next);
+      });
+    }
+
+
+    
+    // ── GLASSY NAVIGATION TABS V7 PHYSICS ENGINE ──
+    const v7Nav = document.getElementById('v7-nav');
+    const v7Slab = document.getElementById('v7-slab');
+    const v7Shadow = document.getElementById('v7-shadow');
+    const v7Glow = document.getElementById('v7-glow');
+    const v7Shock = document.getElementById('v7-shock');
+    const v7Tabs = Array.from(document.querySelectorAll('#v7-nav .tab'));
+    const v7Inners = v7Tabs.map(t => t.querySelector('.tab-inner'));
+
+    if (v7Nav && v7Slab && v7Tabs.length) {
+      const N = v7Tabs.length;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeIdx = 0;
+      let hoverIdx = -1;
+      let barW = 548;
+      let slotW = 108;
+
+      // Flip state machine: 'rest' | 'flip' | 'bounce'
+      let state = 'rest';
+      let dir = 1;
+      let curSlot = 0;
+      let targetSlot = 0;
+      let stepStart = 0;
+      let stepDur = 270;
+      let bounceStart = 0;
+      let bounceSide = 1;
+      let leanAngle = 0;
+      let targetLean = 0;
+
+      // Neighboring tab ripple springs
+      const tabY = new Array(N).fill(0);
+      const tabV = new Array(N).fill(0);
+
+      // Bar 3D pointer tilt
+      let barRx = 0, barRy = 0, barScale = 1;
+      let tgtRx = 0, tgtRy = 0, tgtScale = 1;
+
+      function measure() {
+        const rect = v7Nav.getBoundingClientRect();
+        const pad = parseFloat(getComputedStyle(v7Nav).getPropertyValue('--pad')) || 6;
+        barW = Math.max(200, rect.width - pad * 2);
+        slotW = barW / N;
+        v7Slab.style.width = slotW.toFixed(1) + 'px';
+        if (v7Shadow) v7Shadow.style.width = slotW.toFixed(1) + 'px';
+        if (state === 'rest') placeSlabAt(activeIdx * slotW, 0, 0);
+      }
+
+      function placeSlabAt(x, rotY, lit) {
+        const originX = dir > 0 ? slotW : 0;
+        const t = rotY !== 0
+          ? `translate3d(${(x + originX).toFixed(2)}px, 0px, 0px) rotateY(${rotY.toFixed(2)}deg) translate3d(${(-originX).toFixed(2)}px, 0px, 0px)`
+          : `translate3d(${x.toFixed(2)}px, 0px, 0px) rotateY(0deg)`;
+        v7Slab.style.transform = t;
+        v7Slab.style.setProperty('--lit', Math.min(1, Math.abs(lit)).toFixed(3));
+        v7Slab.style.setProperty('--sheen', (rotY / 180).toFixed(3));
+
+        const center = x + slotW / 2;
+        if (v7Shadow) v7Shadow.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0px)`;
+        if (v7Glow) {
+          v7Glow.style.transform = `translate3d(${(center + 6).toFixed(2)}px, 0px, 0px)`;
+          v7Glow.style.opacity = state === 'rest' ? '0.85' : '1';
+        }
+        v7Nav.style.setProperty('--rx', (center + 6).toFixed(1) + 'px');
+        v7Nav.style.setProperty('--rx2', (barW - center + 6).toFixed(1) + 'px');
+      }
+
+      function triggerLanding(idx) {
+        const center = idx * slotW + slotW / 2 + 6;
+        if (v7Shock && !reduced) {
+          v7Shock.style.left = center + 'px';
+          v7Shock.animate([
+            { opacity: 0.75, transform: 'scale(0.25)' },
+            { opacity: 0, transform: 'scale(1.65)' }
+          ], { duration: 620, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        }
+        v7Tabs.forEach((t, i) => {
+          t.removeAttribute('data-landed');
+          if (i === idx) {
+            void t.offsetWidth;
+            t.setAttribute('data-landed', '');
+            t.setAttribute('aria-current', 'page');
+          } else {
+            t.removeAttribute('aria-current');
+          }
+          t.style.setProperty('--on', i === idx ? '1' : '0');
+        });
+        // Spring ripple on neighboring tabs
+        for (let i = 0; i < N; i++) {
+          const dist = Math.abs(i - idx);
+          if (dist > 0 && dist <= 2) tabV[i] += (dist === 1 ? -95 : -45);
+        }
+      }
+
+      function selectTab(idx, scroll = true) {
+        if (idx < 0 || idx >= N) return;
+        if (scroll) {
+          const href = v7Tabs[idx].getAttribute('href');
+          const el = href && document.querySelector(href);
+          if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        }
+        if (idx === activeIdx) return;
+
+        if (reduced) {
+          activeIdx = idx;
+          curSlot = idx;
+          state = 'rest';
+          placeSlabAt(idx * slotW, 0, 0);
+          triggerLanding(idx);
+          return;
+        }
+
+        const hops = Math.abs(idx - activeIdx);
+        dir = idx > activeIdx ? 1 : -1;
+        curSlot = activeIdx;
+        targetSlot = idx;
+        activeIdx = idx;
+        state = 'flip';
+        stepStart = performance.now();
+        stepDur = hops === 1 ? 360 : 210;
+        v7Tabs.forEach((t, i) => t.style.setProperty('--on', i === idx ? '0.6' : '0'));
+      }
+
+      // Pointer tracking & hover lean
+      v7Nav.addEventListener('pointermove', (e) => {
+        if (reduced) return;
+        const r = v7Nav.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        tgtRy = nx * 2.2;
+        tgtRx = -ny * 2.2;
+        v7Nav.style.setProperty('--rim', '0.92');
+
+        const relX = e.clientX - r.left - 6;
+        const hIdx = Math.max(0, Math.min(N - 1, Math.floor(relX / slotW)));
+        hoverIdx = hIdx;
+        targetLean = hIdx === activeIdx ? 0 : (hIdx > activeIdx ? 10 : -10);
+      });
+
+      v7Nav.addEventListener('pointerleave', () => {
+        tgtRx = 0; tgtRy = 0; tgtScale = 1;
+        hoverIdx = -1;
+        targetLean = 0;
+        v7Nav.style.setProperty('--rim', '0.62');
+      });
+
+      v7Nav.addEventListener('pointerdown', () => { tgtScale = 0.992; });
+      window.addEventListener('pointerup', () => { tgtScale = 1; });
+
+      v7Tabs.forEach((tab, i) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          selectTab(i, true);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); selectTab((i + 1) % N, true); v7Tabs[(i + 1) % N].focus(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i - 1 + N) % N, true); v7Tabs[(i - 1 + N) % N].focus(); }
+          else if (e.key === 'Home') { e.preventDefault(); selectTab(0, true); v7Tabs[0].focus(); }
+          else if (e.key === 'End') { e.preventDefault(); selectTab(N - 1, true); v7Tabs[N - 1].focus(); }
+        });
+      });
+
+      // Scroll-spy sync (when user scrolls manually)
+      const secTargets = v7Tabs.map(t => document.querySelector(t.getAttribute('href')));
+      let scrollSpyLock = false;
+      window.addEventListener('scroll', () => {
+        if (scrollSpyLock || state !== 'rest') return;
+        const y = window.scrollY + 180;
+        let found = 0;
+        secTargets.forEach((sec, i) => {
+          if (sec && sec.offsetTop <= y) found = i;
+        });
+        if (found !== activeIdx) selectTab(found, false);
+      }, { passive: true });
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(measure).observe(v7Nav);
+      } else {
+        window.addEventListener('resize', measure);
+      }
+      measure();
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 1 / 30);
+        last = now;
+
+        // Smooth bar 3D tilt
+        barRx += (tgtRx - barRx) * Math.min(1, dt * 12);
+        barRy += (tgtRy - barRy) * Math.min(1, dt * 12);
+        barScale += (tgtScale - barScale) * Math.min(1, dt * 14);
+        v7Nav.style.transform = `perspective(1100px) rotateX(${barRx.toFixed(3)}deg) rotateY(${barRy.toFixed(3)}deg) scale(${barScale.toFixed(4)})`;
+
+        // Neighbor tab ripple springs
+        for (let i = 0; i < N; i++) {
+          const force = -340 * tabY[i] - 15 * tabV[i];
+          tabV[i] += force * dt;
+          tabY[i] += tabV[i] * dt;
+          if (v7Inners[i]) v7Inners[i].style.transform = `translate3d(0, ${tabY[i].toFixed(2)}px, 0)`;
+        }
+
+        if (state === 'flip') {
+          const t = Math.min(1, (now - stepStart) / stepDur);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const rotY = dir * ease * 180;
+          const x = curSlot * slotW;
+          placeSlabAt(x, rotY, Math.sin(ease * Math.PI));
+          if (t >= 1) {
+            curSlot += dir;
+            if (curSlot === targetSlot) {
+              state = 'bounce';
+              bounceStart = now;
+              bounceSide = dir;
+              triggerLanding(targetSlot);
+            } else {
+              stepStart = now;
+              const rem = Math.abs(targetSlot - curSlot);
+              stepDur = rem === 1 ? 260 : 185;
+            }
+          }
+        } else if (state === 'bounce') {
+          const elapsed = (now - bounceStart) / 1000;
+          const dur = 0.56;
+          if (elapsed >= dur) {
+            state = 'rest';
+            placeSlabAt(activeIdx * slotW, 0, 0);
+          } else {
+            const amp = 14 * Math.exp(-7.5 * elapsed);
+            const osc = Math.sin((elapsed / 0.19) * Math.PI * 2);
+            placeSlabAt(activeIdx * slotW, bounceSide * amp * osc, amp / 14);
+          }
+        } else {
+          leanAngle += (targetLean - leanAngle) * Math.min(1, dt * 10);
+          if (Math.abs(leanAngle) > 0.05) {
+            const leanDir = leanAngle > 0 ? 1 : -1;
+            dir = leanDir;
+            placeSlabAt(activeIdx * slotW, leanAngle, Math.abs(leanAngle) / 14);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    
+    // Hub view switcher
+    const viewMap = {
+      all: null,
+      overview: ['idea'],
+      spaces: ['zones', 'membership'],
+      gov: ['goals', 'governance', 'benefits'],
+      support: ['funding', 'roadmap'],
+      approvals: ['request']
+    };
+    const allSections = Array.from(document.querySelectorAll('.section-page'));
+    const tocPage = document.querySelector('.toc-page');
+    const tabs = document.querySelectorAll('.hub-tab');
+
+    function setView(view) {
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.view === view));
+      const allowed = viewMap[view];
+      if (tocPage) tocPage.classList.toggle('section-hidden', view !== 'all');
+      allSections.forEach(sec => {
+        if (!allowed) {
+          sec.classList.remove('section-hidden');
+        } else {
+          sec.classList.toggle('section-hidden', !allowed.includes(sec.id));
+        }
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        setView(tab.dataset.view);
+        const firstVisible = document.querySelector('.section-page:not(.section-hidden), .toc-page:not(.section-hidden)');
+        if (firstVisible && tab.dataset.view !== 'all') {
+          firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Ensure anchor clicks reset view to 'all' so target is always visible
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const id = a.getAttribute('href').slice(1);
+        if (id) setView('all');
+      });
+    });
+
+    // Zone filter buttons
+    const zoneBtns = document.querySelectorAll('.zone-filter-btn');
+    const zoneCards = document.querySelectorAll('.zone-card');
+    zoneBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        zoneBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        const z = b.dataset.zone;
+        zoneCards.forEach(c => {
+          c.classList.toggle('is-hidden', z !== 'all' && !c.classList.contains(z));
+        });
+      });
+    });
+
+    // Interactive tier cards
+    const tierCards = document.querySelectorAll('.tier-card');
+    tierCards.forEach(card => {
+      card.addEventListener('click', () => {
+        tierCards.forEach(c => c.classList.remove('active-tier'));
+        card.classList.add('active-tier');
+      });
+    });
+
+    // Interactive 4-approval simulator
+    const reqCards = document.querySelectorAll('.request-card');
+    const counter = document.getElementById('approval-counter');
+    reqCards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('approved');
+        const badge = card.querySelector('.approval-badge');
+        const isApp = card.classList.contains('approved');
+        if (badge) badge.textContent = isApp ? 'APPROVED' : 'PENDING';
+        const count = document.querySelectorAll('.request-card.approved').length;
+        if (counter) {
+          counter.textContent = count === 4 ? '4 / 4 READY TO LAUNCH' : count + ' / 4 APPROVALS SELECTED';
+        }
+      });
+    });
+
+    // Scroll reveal
+    const targets = document.querySelectorAll('.toc-item, .idea-card, .zone-card, .tier-card, .goal-item, .benefit-card, .gov-item, .funding-card, .roadmap-item, .outcome-card, .request-card');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach((el) => {
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+    }
+  })();
+</script>
+<script type="module">
+  import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'https://esm.sh/ogl';
+
+  const container = document.getElementById('pattern-waves-root');
+  if (container) {
+    const FADES = { none: 0, edges: 1, center: 2, bottom: 3, top: 4 };
+    const WAVE_UNIT = 920;
+    const RIPPLE_CELL = 8;
+    const RIPPLE_RATE = 60;
+    const PIXEL_BUDGET = 4.5e6;
+    const INTRO_SECONDS = 2;
+
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    const luminance = rgba => 0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2];
+
+    const passVertex = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+`;
+
+    const fieldFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uSize;
+uniform float uDpr;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform int uWave;
+uniform float uTime;
+uniform float uUnit;
+uniform vec2 uHeading;
+uniform float uAmp;
+uniform float uDepth;
+uniform vec3 uLight;
+uniform float uShine;
+uniform float uContrast;
+uniform float uInk;
+uniform float uOpacity;
+uniform int uFade;
+uniform float uFadeSize;
+uniform float uAppear;
+uniform sampler2D tRipple;
+uniform float uRipple;
+out vec4 fragColor;
+
+const float FOLDS = 5.5;
+
+uvec3 scramble(uvec3 v) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  return v;
+}
+
+vec3 lattice(vec3 corner) {
+  uvec3 h = scramble(uvec3(ivec3(corner) + 4096));
+  return vec3(h & 65535u) / 32767.5 - 1.0;
+}
+
+float gradientNoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = p - i;
+  vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float n000 = dot(lattice(i), f);
+  float n100 = dot(lattice(i + vec3(1.0, 0.0, 0.0)), f - vec3(1.0, 0.0, 0.0));
+  float n010 = dot(lattice(i + vec3(0.0, 1.0, 0.0)), f - vec3(0.0, 1.0, 0.0));
+  float n110 = dot(lattice(i + vec3(1.0, 1.0, 0.0)), f - vec3(1.0, 1.0, 0.0));
+  float n001 = dot(lattice(i + vec3(0.0, 0.0, 1.0)), f - vec3(0.0, 0.0, 1.0));
+  float n101 = dot(lattice(i + vec3(1.0, 0.0, 1.0)), f - vec3(1.0, 0.0, 1.0));
+  float n011 = dot(lattice(i + vec3(0.0, 1.0, 1.0)), f - vec3(0.0, 1.0, 1.0));
+  float n111 = dot(lattice(i + vec3(1.0, 1.0, 1.0)), f - vec3(1.0, 1.0, 1.0));
+  return mix(
+    mix(mix(n000, n100, u.x), mix(n010, n110, u.x), u.y),
+    mix(mix(n001, n101, u.x), mix(n011, n111, u.x), u.y),
+    u.z
+  );
+}
+
+float surface(vec2 p, float t) {
+  vec2 side = vec2(-uHeading.y, uHeading.x);
+  float u = dot(p, uHeading);
+  float v = dot(p, side);
+  float bend = gradientNoise(vec3(v * 0.85, u * 0.3, t * 0.05)) * 1.7 + 0.4 * sin(v * 1.6 + t * 0.2);
+  float phase = u * FOLDS + bend - t * 0.45;
+  float swell = 0.6 + 0.4 * gradientNoise(vec3(u * 0.55 + 3.0, v * 0.45, t * 0.04));
+  float fold = sin(phase) + 0.32 * sin(2.0 * phase + 1.3);
+  float ripple = 0.16 * sin(u * FOLDS * 2.5 + bend * 1.9 - t * 0.9 + 2.1);
+  return (fold + ripple) * swell;
+}
+
+float heightAt(vec2 css) {
+  float h = surface((css - 0.5 * uSize) / uUnit, uTime) * uAmp;
+  if (uRipple > 0.0) h += texture(tRipple, css / uSize).r * uRipple;
+  return h;
+}
+
+void main() {
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 center = uOrigin + (cell + 0.5) * uPitch;
+  vec2 css = center / uDpr;
+  vec2 uv = css / uSize;
+  float e = max(uPitch.y / uDpr, 4.0);
+  float h = heightAt(css);
+  float hx = (heightAt(css + vec2(e, 0.0)) - heightAt(css - vec2(e, 0.0))) / (2.0 * e);
+  float hy = (heightAt(css + vec2(0.0, e)) - heightAt(css - vec2(0.0, e))) / (2.0 * e);
+  vec2 grad = vec2(hx, hy) * uUnit * uDepth * 0.4;
+  vec3 n = normalize(vec3(-grad, 1.0));
+
+  float diffuse = clamp(dot(n, uLight), 0.0, 1.0);
+  vec3 halfway = normalize(uLight + vec3(0.0, 0.0, 1.0));
+  float spec = pow(clamp(dot(n, halfway), 0.0, 1.0), 160.0) * uShine * 1.15;
+  float hollow = 0.7 + 0.3 * clamp(h * 0.5 + 0.5, 0.0, 1.0);
+  float tone = clamp(diffuse * hollow * 0.78 + spec, 0.0, 1.0);
+  tone = clamp((tone - 0.42) * uContrast + 0.42, 0.0, 1.0);
+
+  float level = uInk > 0.5 ? pow(clamp(1.0 - tone / 0.46, 0.0, 1.0), 2.4) * 0.72 : pow(tone, 2.2);
+  float emphasis = uInk > 0.5 ? smoothstep(0.55, 0.95, level) : clamp(spec * 1.6, 0.0, 1.0);
+
+  float fade = 1.0;
+  vec2 c = uv * 2.0 - 1.0;
+  if (uFade == 1) {
+    fade = 1.0 - smoothstep(1.0 - uFadeSize, 1.18, length(c));
+  }
+
+  float reach = length(css - 0.5 * uSize) / max(0.5 * length(uSize), 1.0);
+  float appear = smoothstep(reach - 0.05, reach + 0.3, uAppear * 1.35);
+
+  float alpha = uOpacity * fade * appear * (0.22 + 0.78 * level);
+  float lift = clamp(h * uDepth * 0.42, -0.48, 0.48);
+  fragColor = vec4(level, alpha, emphasis, lift + 0.5);
+}
+`;
+
+    const rippleFragment = `#version 300 es
+precision highp float;
+uniform sampler2D tState;
+uniform vec2 uTexel;
+uniform vec2 uSize;
+uniform vec2 uFrom;
+uniform vec2 uTo;
+uniform float uRadius;
+uniform float uImpulse;
+uniform float uDamping;
+out vec4 fragColor;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy * uTexel;
+  vec2 state = texture(tState, uv).rg;
+  float left = texture(tState, uv - vec2(uTexel.x, 0.0)).r;
+  float right = texture(tState, uv + vec2(uTexel.x, 0.0)).r;
+  float below = texture(tState, uv - vec2(0.0, uTexel.y)).r;
+  float above = texture(tState, uv + vec2(0.0, uTexel.y)).r;
+  float next = ((left + right + below + above) * 0.5 - state.g) * uDamping;
+  vec2 p = uv * uSize;
+  vec2 segment = uTo - uFrom;
+  float along = clamp(dot(p - uFrom, segment) / max(dot(segment, segment), 1e-4), 0.0, 1.0);
+  float d = length(p - uFrom - segment * along) / uRadius;
+  next -= uImpulse * exp(-d * d * 2.0);
+  fragColor = vec4(next, state.r, 0.0, 1.0);
+}
+`;
+
+    const markFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D tField;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform vec2 uGrid;
+uniform float uMarkSize;
+uniform vec3 uColor;
+uniform vec3 uAccent;
+uniform vec4 uBackground;
+out vec4 fragColor;
+
+float coverage(vec2 local, float level) {
+  float span = uPitch.y * uMarkSize;
+  float area = max(sqrt(level), 0.14);
+  return clamp(0.5 - (length(local) - 0.5 * span * area), 0.0, 1.0);
+}
+
+void main() {
+  vec2 rel = gl_FragCoord.xy - uOrigin;
+  vec4 background = vec4(uBackground.rgb * uBackground.a, uBackground.a);
+  vec4 ink = vec4(0.0);
+  float cx = floor(rel.x / uPitch.x);
+  float row = floor(rel.y / uPitch.y);
+  if (cx >= 0.0 && cx < uGrid.x) {
+    for (int k = -1; k <= 1; k++) {
+      float cy = row + float(k);
+      if (cy < 0.0 || cy >= uGrid.y) continue;
+      vec4 f = texelFetch(tField, ivec2(int(cx), int(cy)), 0);
+      if (f.g < 0.002) continue;
+      vec2 center = (vec2(cx, cy) + 0.5) * uPitch + vec2(0.0, (f.a - 0.5) * uPitch.y);
+      float alpha = coverage(rel - center, f.r) * f.g;
+      if (alpha > ink.a) ink = vec4(mix(uColor, uAccent, f.b) * alpha, alpha);
+    }
+  }
+  fragColor = ink + background * (1.0 - ink.a);
+}
+`;
+
+    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+    const gl = renderer.gl;
+    if (renderer.isWebgl2) {
+      gl.clearColor(0, 0, 0, 0);
+      const canvas = gl.canvas;
+      canvas.style.display = 'block';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.setAttribute('aria-hidden', 'true');
+      container.appendChild(canvas);
+
+      const geometry = new Triangle(gl);
+      const blank = new Texture(gl);
+      const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
+
+      const dispose = t => { gl.deleteFramebuffer(t.buffer); gl.deleteTexture(t.texture.texture); };
+      const fieldTargetFor = (w, h) => new RenderTarget(gl, { width: w, height: h, depth: false, minFilter: gl.NEAREST, magFilter: gl.NEAREST });
+      const rippleTargetFor = (w, h) => new RenderTarget(gl, {
+        width: w, height: h, depth: false, type: gl.HALF_FLOAT, format: gl.RGBA, internalFormat: gl.RGBA16F, minFilter: gl.LINEAR, magFilter: gl.LINEAR
+      });
+
+      let fieldTarget = fieldTargetFor(1, 1);
+      let ripple = null;
+
+      const fieldUniforms = {
+        uSize: { value: [1, 1] }, uDpr: { value: 1 }, uOrigin: { value: [0, 0] }, uPitch: { value: [1, 1] },
+        uWave: { value: 0 }, uTime: { value: 0 }, uUnit: { value: WAVE_UNIT }, uHeading: { value: [1, 0] },
+        uAmp: { value: 0 }, uDepth: { value: 0.35 }, uLight: { value: [0, 0, 1] }, uShine: { value: 0.45 },
+        uContrast: { value: 0.75 }, uInk: { value: 0 }, uOpacity: { value: 0.35 }, uFade: { value: FADES.edges },
+        uFadeSize: { value: 0.5 }, uAppear: { value: 0 }, tRipple: { value: blank }, uRipple: { value: 0 }
+      };
+      const fieldMesh = new Mesh(gl, {
+        geometry, program: new Program(gl, { vertex: passVertex, fragment: fieldFragment, uniforms: fieldUniforms, depthTest: false, depthWrite: false })
+      });
+
+      const rippleUniforms = {
+        tState: { value: blank }, uTexel: { value: [1, 1] }, uSize: { value: [1, 1] },
+        uFrom: { value: [0, 0] }, uTo: { value: [0, 0] }, uRadius: { value: 50 }, uImpulse: { value: 0 }, uDamping: { value: 0.975 }
+      };
+      const rippleMesh = new Mesh(gl, {
+        geometry, program: new Program(gl, { vertex: passVertex, fragment: rippleFragment, uniforms: rippleUniforms, depthTest: false, depthWrite: false })
+      });
+
+      const markUniforms = {
+        tField: { value: fieldTarget.texture }, uOrigin: { value: [0, 0] }, uPitch: { value: [1, 1] },
+        uGrid: { value: [1, 1] }, uMarkSize: { value: 0.95 }, uColor: { value: [1, 1, 1] },
+        uAccent: { value: [1, 1, 1] }, uBackground: { value: [0, 0, 0, 1] }
+      };
+      const markMesh = new Mesh(gl, {
+        geometry, program: new Program(gl, { vertex: passVertex, fragment: markFragment, uniforms: markUniforms, depthTest: false, depthWrite: false })
+      });
+
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      let width = 1, height = 1, raf = 0, last = performance.now(), time = 0, introClock = 0;
+      let visible = true, dirty = true, rippleUntil = 0, rippleLive = false, rippleClock = 0, resizePending = false;
+      const pointer = { x: 0, y: 0, inside: false, placed: false, lastX: 0, lastY: 0, burst: 0 };
+
+      const buildRipple = () => {
+        if (!floatTargets) return;
+        const w = clamp(Math.ceil(width / RIPPLE_CELL), 4, 512);
+        const h = clamp(Math.ceil(height / RIPPLE_CELL), 4, 512);
+        if (ripple && ripple.width === w && ripple.height === h) return;
+        if (ripple) { dispose(ripple.read); dispose(ripple.write); }
+        ripple = { width: w, height: h, read: rippleTargetFor(w, h), write: rippleTargetFor(w, h) };
+        rippleLive = false;
+      };
+
+      const clearRipple = () => {
+        if (!ripple) return;
+        [ripple.read, ripple.write].forEach(t => {
+          renderer.bindFramebuffer(t);
+          gl.viewport(0, 0, t.width, t.height);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+        });
+        renderer.bindFramebuffer();
+      };
+
+      const applyResize = () => {
+        width = Math.max(1, container.clientWidth);
+        height = Math.max(1, container.clientHeight);
+        renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+        renderer.setSize(width, height);
+        buildRipple();
+        dirty = true;
+      };
+
+      const start = () => {
+        if (raf || !visible) return;
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      };
+
+      const resize = () => { resizePending = true; start(); };
+
+      const stepRipple = (field, dt) => {
+        rippleClock = Math.min(rippleClock + dt * RIPPLE_RATE, 4);
+        const strength = 0.6;
+        const moved = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
+        let impulse = (pointer.inside ? Math.min(moved / 14, 1) * 0.35 * strength : 0) + pointer.burst * strength;
+        pointer.burst = 0;
+        rippleUniforms.uTexel.value = [1 / field.width, 1 / field.height];
+        rippleUniforms.uSize.value = [width, height];
+        rippleUniforms.uFrom.value = [pointer.lastX, height - pointer.lastY];
+        rippleUniforms.uTo.value = [pointer.x, height - pointer.y];
+        rippleUniforms.uRadius.value = 50;
+        while (rippleClock >= 1) {
+          rippleClock -= 1;
+          rippleUniforms.tState.value = field.read.texture;
+          rippleUniforms.uImpulse.value = impulse;
+          renderer.render({ scene: rippleMesh, target: field.write, clear: false });
+          const next = field.read; field.read = field.write; field.write = next;
+          impulse = 0;
+        }
+        pointer.lastX = pointer.x; pointer.lastY = pointer.y;
+      };
+
+      function frame(now) {
+        raf = 0;
+        if (resizePending) { resizePending = false; applyResize(); }
+        const dt = Math.min(0.05, Math.max(1 / 240, (now - last) / 1000));
+        last = now;
+
+        const moving = !reducedMotion;
+        if (moving) time += dt * 0.35;
+        introClock = !reducedMotion ? Math.min(1, introClock + dt / INTRO_SECONDS) : 1;
+        const appear = 1 - Math.pow(1 - clamp(introClock / 0.75, 0, 1), 3);
+        const rise = clamp((introClock - 0.1) / 0.9, 0, 1);
+        const amp = rise * rise * (3 - 2 * rise);
+
+        const rippling = !reducedMotion && !!ripple;
+        if (rippling && pointer.inside && !pointer.placed) {
+          pointer.lastX = pointer.x; pointer.lastY = pointer.y; pointer.placed = true;
+        }
+        if (rippling && (pointer.inside || pointer.burst > 0)) rippleUntil = now + 5000;
+        const rippleActive = rippling && now < rippleUntil;
+        if (rippleActive && ripple) { stepRipple(ripple, dt); rippleLive = true; }
+        else if (rippleLive) { clearRipple(); rippleLive = false; }
+
+        const canvasW = gl.canvas.width;
+        const canvasH = gl.canvas.height;
+        const dpr = canvasW / width;
+        const pitchY = Math.max(4, Math.round(9 * dpr));
+        const pitchX = pitchY;
+        const cols = Math.min(4096, Math.ceil(canvasW / pitchX) + 1);
+        const rows = Math.min(4096, Math.ceil(canvasH / pitchY) + 2);
+        const origin = [Math.floor((canvasW - cols * pitchX) / 2), Math.floor((canvasH - rows * pitchY) / 2)];
+        if (fieldTarget.width !== cols || fieldTarget.height !== rows) {
+          dispose(fieldTarget);
+          fieldTarget = fieldTargetFor(cols, rows);
+          markUniforms.tField.value = fieldTarget.texture;
+        }
+
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const color = isLight ? [15/255, 23/255, 42/255, 1] : [1, 1, 1, 1];
+        const background = isLight ? [250/255, 250/255, 250/255, 1] : [0, 0, 0, 1];
+        const ink = luminance(color) < luminance(background);
+
+        const heading = (20 * Math.PI) / 180;
+        const lightAngle = ((20 + 180) * Math.PI) / 180;
+
+        fieldUniforms.uSize.value = [width, height];
+        fieldUniforms.uDpr.value = dpr;
+        fieldUniforms.uOrigin.value = origin;
+        fieldUniforms.uPitch.value = [pitchX, pitchY];
+        fieldUniforms.uTime.value = time;
+        fieldUniforms.uHeading.value = [Math.cos(heading), Math.sin(heading)];
+        fieldUniforms.uAmp.value = amp;
+        fieldUniforms.uDepth.value = 0.35;
+        fieldUniforms.uOpacity.value = isLight ? 0.24 : 0.42;
+        fieldUniforms.uLight.value = [Math.cos(lightAngle) * 0.78, Math.sin(lightAngle) * 0.78, 0.62];
+        fieldUniforms.uInk.value = ink ? 1 : 0;
+        fieldUniforms.uAppear.value = appear;
+        fieldUniforms.tRipple.value = ripple && rippleLive ? ripple.read.texture : blank;
+        fieldUniforms.uRipple.value = rippleLive ? 0.32 : 0;
+        renderer.render({ scene: fieldMesh, target: fieldTarget });
+
+        markUniforms.uOrigin.value = origin;
+        markUniforms.uPitch.value = [pitchX, pitchY];
+        markUniforms.uGrid.value = [cols, rows];
+        const tint = ink ? 0 : 1;
+        const blend = ink ? 0.35 : 0.55;
+        markUniforms.uColor.value = color.slice(0, 3);
+        markUniforms.uAccent.value = color.slice(0, 3).map(c => c + (tint - c) * blend);
+        markUniforms.uBackground.value = background;
+        renderer.render({ scene: markMesh });
+        dirty = false;
+
+        if (visible && (moving || introClock < 1 || rippleActive || dirty)) raf = requestAnimationFrame(frame);
+      }
+
+      const locate = e => {
+        const rect = container.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        return { x, y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
+      };
+
+      window.addEventListener('pointermove', e => {
+        const spot = locate(e);
+        pointer.x = spot.x; pointer.y = spot.y;
+        if (spot.inside !== pointer.inside) pointer.placed = false;
+        pointer.inside = spot.inside;
+        if (spot.inside) start();
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', e => {
+        const spot = locate(e);
+        if (!spot.inside) return;
+        pointer.x = spot.x; pointer.y = spot.y;
+        pointer.burst = 1.2;
+        start();
+      }, { passive: true });
+
+      document.getElementById('theme-toggle')?.addEventListener('click', () => { dirty = true; start(); });
+      new ResizeObserver(resize).observe(container);
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(container);
+      resize();
+    }
+  }
+</script>
+
+<script>
+  (function () {
+    const pills = document.querySelectorAll('.verdict-pill');
+    let selectedVerdict = 'Approve Launch';
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        pills.forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        selectedVerdict = p.dataset.verdict;
+      });
+    });
+
+    const form = document.getElementById('review-form');
+    const status = document.getElementById('review-status');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rev-name').value.trim();
+        const role = document.getElementById('rev-role').value;
+        const msg = document.getElementById('rev-msg').value.trim();
+        const approvedCards = Array.from(document.querySelectorAll('.request-card.approved h4')).map(h => h.textContent);
+        const subject = `[Lab Zero Proposal Review] ${selectedVerdict} — ${name} (${role})`;
+        const body = [
+          `Reviewer: ${name}`,
+          `Role: ${role}`,
+          `Verdict: ${selectedVerdict}`,
+          `Checked Approvals: ${approvedCards.length ? approvedCards.join(', ') : 'None selected'}`,
+          '',
+          'Comments:',
+          msg
+        ].join('\n');
+        window.location.href = `mailto:ab6790332@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (status) status.textContent = 'Opening your email client...';
+      });
+    }
+  })();
+</script>
+
+<script type="module">
+  import * as THREE from 'https://esm.sh/three@0.170.0';
+  import { GLTFLoader } from 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+  import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+
+  const container = document.getElementById('model-viewer-root');
+  if (container) {
+    const FOV = 30;
+    const INTRO_SECONDS = 1.3;
+    const DRAG_SPEED = 0.0065;
+    const PITCH_LIMIT = (65 * Math.PI) / 180;
+    const toRad = d => (d * Math.PI) / 180;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.touchAction = 'pan-y';
+    renderer.domElement.style.cursor = 'grab';
+    renderer.domElement.style.opacity = '0';
+    renderer.domElement.style.transition = 'opacity 0.6s ease';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 1;
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 100);
+    const placeGroup = new THREE.Group();
+    const floatGroup = new THREE.Group();
+    const tiltGroup = new THREE.Group();
+    const spinGroup = new THREE.Group();
+    spinGroup.rotation.order = 'YXZ';
+    placeGroup.add(floatGroup);
+    floatGroup.add(tiltGroup);
+    tiltGroup.add(spinGroup);
+    scene.add(placeGroup);
+
+    const m = {
+      yaw: toRad(-30), pitch: toRad(10),
+      yawV: 0, pitchV: 0,
+      zoom: 1, zoomGoal: 1,
+      tiltX: 0, tiltY: 0, tiltGoalX: 0, tiltGoalY: 0,
+      spinSpeed: 0, idle: 0, dragging: false,
+      intro: reduced ? 1 : 0, clock: 0, reset: null
+    };
+    let bounds = null;
+    let visible = true;
+
+    function resize() {
+      const w = Math.max(1, container.clientWidth);
+      const h = Math.max(1, container.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(container);
+    resize();
+
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(container);
+
+    const loader = new GLTFLoader();
+    loader.load('./assets/rick_and_morty_lab/scene.gltf', (gltf) => {
+      const obj = gltf.scene;
+      const box = new THREE.Box3().setFromObject(obj);
+      const extent = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const scale = 2 / Math.max(extent.x, extent.y, extent.z, 0.0001);
+      bounds = { scale, center, radius: (extent.length() / 2) * scale };
+
+      const fitGroup = new THREE.Group();
+      fitGroup.scale.setScalar(scale);
+      fitGroup.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+      fitGroup.add(obj);
+      spinGroup.add(fitGroup);
+      renderer.domElement.style.opacity = '1';
+    });
+
+    const el = renderer.domElement;
+    const pointers = new Map();
+    let pinchStart = 0, zoomStart = 1;
+
+    el.addEventListener('pointerdown', (e) => {
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.timeStamp });
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
+        zoomStart = m.zoomGoal;
+        m.dragging = false;
+      } else if (pointers.size === 1 && (e.pointerType !== 'mouse' || e.button === 0)) {
+        m.dragging = true; m.yawV = 0; m.pitchV = 0;
+        el.setPointerCapture?.(e.pointerId);
+        el.style.cursor = 'grabbing';
+      }
+      m.idle = 0;
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        m.tiltGoalX = ny * 0.15 * 0.6;
+        m.tiltGoalY = nx * 0.15;
+      }
+      const last = pointers.get(e.pointerId);
+      if (last) {
+        const dx = e.clientX - last.x;
+        const dy = e.clientY - last.y;
+        const elapsed = Math.max((e.timeStamp - last.t) / 1000, 1 / 240);
+        last.x = e.clientX; last.y = e.clientY; last.t = e.timeStamp;
+        if (pointers.size === 2 && pinchStart > 0) {
+          const [a, b] = [...pointers.values()];
+          m.zoomGoal = THREE.MathUtils.clamp((zoomStart * Math.hypot(a.x - b.x, a.y - b.y)) / pinchStart, 0.7, 2);
+        } else if (m.dragging) {
+          m.yaw += dx * DRAG_SPEED;
+          m.yawV = m.yawV * 0.4 + ((dx * DRAG_SPEED) / elapsed) * 0.6;
+          m.pitch = THREE.MathUtils.clamp(m.pitch + dy * DRAG_SPEED, -PITCH_LIMIT, PITCH_LIMIT);
+          m.pitchV = m.pitchV * 0.4 + ((dy * DRAG_SPEED) / elapsed) * 0.6;
+          m.idle = 0;
+        }
+      }
+    });
+
+    const onUp = (e) => {
+      const last = pointers.get(e.pointerId);
+      if (last && e.timeStamp - last.t > 80) { m.yawV = 0; m.pitchV = 0; }
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinchStart = 0;
+      if (pointers.size === 0) { m.dragging = false; el.style.cursor = 'grab'; }
+    };
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
+    el.addEventListener('pointerleave', () => { m.tiltGoalX = 0; m.tiltGoalY = 0; });
+    el.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      m.zoomGoal = THREE.MathUtils.clamp(m.zoomGoal * Math.exp(-e.deltaY * 0.01), 0.7, 2);
+      m.idle = 0;
+    }, { passive: false });
+    el.addEventListener('dblclick', () => {
+      const turns = Math.round((m.yaw - toRad(-30)) / (Math.PI * 2));
+      m.reset = { yaw: toRad(-30) + turns * Math.PI * 2, pitch: toRad(10) };
+      m.zoomGoal = 1; m.yawV = 0; m.pitchV = 0; m.idle = 0;
+    });
+
+    let lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (!visible || !bounds) return;
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      m.clock += dt; m.idle += dt;
+
+      if (m.intro < 1) m.intro = reduced ? 1 : Math.min(1, m.intro + dt / INTRO_SECONDS);
+      const eased = 1 - Math.pow(1 - m.intro, 3);
+
+      if (m.reset) {
+        m.yaw += (m.reset.yaw - m.yaw) * (1 - Math.exp(-dt * 7));
+        m.pitch += (m.reset.pitch - m.pitch) * (1 - Math.exp(-dt * 7));
+        if (Math.abs(m.reset.yaw - m.yaw) < 0.001 && Math.abs(m.reset.pitch - m.pitch) < 0.001) m.reset = null;
+      } else if (!m.dragging) {
+        const decay = Math.exp(-dt * 4.5);
+        m.yaw += m.yawV * dt;
+        m.pitch = THREE.MathUtils.clamp(m.pitch + m.pitchV * dt, -PITCH_LIMIT, PITCH_LIMIT);
+        m.yawV *= decay; m.pitchV *= decay;
+      }
+
+      const spinning = !reduced && !m.dragging && m.idle > 2;
+      m.spinSpeed += ((spinning ? 0.4 : 0) - m.spinSpeed) * (1 - Math.exp(-dt * 2));
+      m.yaw += m.spinSpeed * dt;
+      m.zoom += (m.zoomGoal - m.zoom) * (1 - Math.exp(-dt * 8));
+      m.tiltX += (m.tiltGoalX - m.tiltX) * (1 - Math.exp(-dt * 6));
+      m.tiltY += (m.tiltGoalY - m.tiltY) * (1 - Math.exp(-dt * 6));
+
+      const w = container.clientWidth, h = Math.max(container.clientHeight, 1);
+      const aspect = w / h;
+      const halfView = Math.tan(toRad(FOV) / 2);
+      const fitDist = bounds.radius / (0.82 * halfView * Math.min(1, aspect));
+      const dist = fitDist / m.zoom;
+      camera.position.set(0, 0, dist);
+      camera.near = dist / 50;
+      camera.far = dist * 50;
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+
+      floatGroup.position.y = (1 - eased) * -0.45 + (reduced ? 0 : Math.sin(m.clock * 1.3) * 0.3 * 0.06);
+      floatGroup.scale.setScalar(0.9 + 0.1 * eased);
+      tiltGroup.rotation.set(m.tiltX, m.tiltY, 0);
+      spinGroup.rotation.set(m.pitch, m.yaw + (1 - eased) * -0.5, 0);
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(tick);
+  }
+</script>
 </body>
-</html>

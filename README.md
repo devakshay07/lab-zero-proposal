@@ -49,7 +49,7 @@ All advancement requires faculty advisor approval. Safety training and code of c
 
 - **NAAC Alignment** — Supports Criteria III (Research & Innovation) and V (Student Support)
 - **IQAC Compliance** — Documented outcomes for annual reporting
-- **AICTE Ecosystem** — Positions CGIT for future funding schemes
+- **AICTE & NEP Alignment** — Aligns with hands-on STEM guidelines without capital outlay
 - **Outcome-Based Education** — Hands-on projects support OBE program outcomes
 - **Employability** — Real portfolios improve placement outcomes
 - **Startup Culture** — Nurtures entrepreneurship aligned with national initiatives
@@ -63,24 +63,24 @@ All advancement requires faculty advisor approval. Safety training and code of c
 - **Code of Conduct** — Signed by all members, enforced by Faculty Advisor
 - **Annual Review** — Compliance status submitted to HOD and IQAC
 
-## Funding Strategy
+## Sustainable, Low-Cost Support
 
-**Zero budget required to launch.** Once operational outcomes are documented, several avenues may be explored:
+**Zero budget required to launch.** Lab Zero is designed to stay low-maintenance and within existing college means—growing support only after outcomes are proven:
 
-- **AICTE IDEA Lab Scheme** (~₹1 Cr)
-- **AICTE Lab Development Scheme** (~₹30 L)
-- **NMDC CSR** — Bastar education focus
-- **RUSA 2.0** — Infrastructure grants
-- **Smart India Hackathon** — Prize funding
-- **e-Yantra & FOSSEE (IIT Bombay)** — Free hardware grants
+- **Existing Campus Assets (`₹0`)** — Unused room, surplus college PCs, student gear, and open-source software
+- **Departmental Contingency (Micro)** — Minimal consumables (solder, filament, wires) within existing departmental limits after Semester 1 results
+- **Student Activity & Club Funds** — Co-funding workshops and demo days via existing student allocations
+- **e-Yantra (eLSI) — IIT Bombay** — Free robotics kits once a faculty coordinator completes the online MOOC
+- **Alumni & Local CSR (Optional)** — Voluntary micro-sponsorships once prototypes exist (zero institutional obligation)
+- **Faculty-Led Grants (Year 2+)** — Optional long-term institutional upgrades (e.g., AICTE MODROBS / PM-USHA) backed by IQAC outcomes
 
 ## Roadmap
 
 - **Week 1–2** — Get permission, identify faculty advisor, locate room
 - **Month 1** — Soft launch with existing college equipment
-- **Month 2–3** — First cross-department projects, apply for e-Yantra kit
-- **Semester 2** — Apply for AICTE funding, register for hackathons
-- **Year 2** — Official institutional recognition with budget and constitution
+- **Month 2–3** — First cross-department projects, VLAN setup, IQAC documentation
+- **Semester 2** — Present outcomes to HOD/IQAC; request minor departmental consumable support & faculty-led e-Yantra registration
+- **Year 2** — Official institutional recognition with a modest, predictable annual allocation and constitution
 
 ## What This Produces
 
@@ -108,7 +108,7 @@ Open `index.html` in a web browser to view the full interactive proposal documen
 
 ---
 
-**Proposed by:** CS AI&ML & Robotics AI Batches (2025–2029)  
+**Proposed by:** Akshay Bhagat & Team · CS AI&ML & Robotics AI Batches (2025–2029)  
 **Institution:** CGIT Jagdalpur, Chhattisgarh  
-**Date:** May 2025  
+**Date:** December 2026  
 **Status:** Ready for institutional review and approval

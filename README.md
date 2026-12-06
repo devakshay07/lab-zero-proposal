@@ -61,6 +61,7 @@ All advancement requires faculty advisor approval. Safety training and code of c
 - **Safety First** — Mandatory training before any hands-on activity
 - **Access Control** — Designated lab hours, entry logging, faculty reachability
 - **Code of Conduct** — Signed by all members, enforced by Faculty Advisor
+- **Faculty Zero-Liability Shield** — Faculty Advisor holds sign-off authority only; MCB cutoff, ID logbook, and student Maintainers handle daily safety
 - **Annual Review** — Compliance status submitted to HOD and IQAC
 
 ## Sustainable, Low-Cost Support

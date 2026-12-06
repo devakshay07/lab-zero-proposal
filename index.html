@@ -3677,11 +3677,19 @@ void main() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 1;
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environmentIntensity = 1;
+    } catch (e) {
+      console.warn('RoomEnvironment fallback:', e);
+    }
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 1.1);
+    scene.add(hemiLight);
+    const ambLight = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambLight);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
     dirLight.position.set(3, 5, 4);
     scene.add(dirLight);
 
@@ -3736,10 +3744,13 @@ void main() {
       fitGroup.add(obj);
       spinGroup.add(fitGroup);
       renderer.domElement.style.opacity = '1';
+      renderer.render(scene, camera);
     }, (xhr) => {
       if (loaderBadge && xhr.total) {
         const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
-        loaderBadge.textContent = `Loading 3D Lab · ${pct}%`;
+        loaderBadge.textContent = pct >= 100 ? 'Parsing 3D Lab...' : `Loading 3D Lab · ${pct}%`;
+      } else if (loaderBadge && xhr.loaded) {
+        loaderBadge.textContent = `Loading 3D Lab · ${(xhr.loaded / 1048576).toFixed(1)} MB`;
       }
     }, (err) => {
       console.error('3D Model load error:', err);

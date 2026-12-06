@@ -47,7 +47,7 @@ All advancement requires faculty advisor approval. Safety training and code of c
 
 ## Institutional Benefits
 
-- **NAAC Alignment** — Supports Criteria III (Research & Innovation) and V (Student Support)
+- **Accreditation Readiness** — Builds documented research, innovation, and student-support records for future institutional assessments
 - **IQAC Compliance** — Documented outcomes for annual reporting
 - **AICTE & NEP Alignment** — Aligns with hands-on STEM guidelines without capital outlay
 - **Outcome-Based Education** — Hands-on projects support OBE program outcomes
@@ -92,7 +92,7 @@ All advancement requires faculty advisor approval. Safety training and code of c
 | **₹0 to Start** | Zero financial burden on institution at launch |
 | **Real Portfolios** | Every project becomes a verifiable piece for placements |
 | **Sustainable** | Designed to run beyond the founding batch with full handover docs |
-| **NAAC & IQAC Aligned** | Documented outcomes contribute to institutional accreditation |
+| **IQAC & OBE Aligned** | Documented outcomes contribute to annual quality & OBE reporting |
 
 ## The Request
 
